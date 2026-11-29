@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-29",
+  "items": [
+    {
+      "slug": "aws-account-access-manager-roles-iam",
+      "tag": "Cloud",
+      "title": "AWS lanza Account Access Manager para asignar de forma centralizada roles IAM en todas las cuentas",
+      "summary": "La nueva función asigna usuarios y grupos corporativos a roles IAM ya existentes en toda la organización, conservando las políticas de confianza propias y la configuración ABAC, y puede convivir con los permission sets de IAM Identity Center. Propaga la identidad de cada persona a la sesión del rol para auditar en CloudTrail aunque el rol sea compartido, no tiene coste adicional y llega con una herramienta de migración de código abierto.",
+      "take": "Resuelve el dilema habitual entre roles IAM a medida y federación centralizada sin trazabilidad por persona. En entornos multicuenta regulados, poder saber quién actuó tras un rol compartido simplifica mucho las auditorías de acceso.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/11/aws-centralized-workforce-access/"
+    },
+    {
+      "slug": "cacti-zero-day-rce-cuatro-peticiones",
+      "tag": "Seguridad",
+      "title": "Un zero-day sin parche en Cacti permite ejecutar código con solo cuatro peticiones HTTP",
+      "summary": "El fallo afecta a Cacti 1.2.31, la versión más reciente, cuando la cuenta de invitado está activada: una inyección SQL de segundo orden en una preferencia de usuario acaba pasando un comando almacenado en base de datos a popen() sin ningún filtrado. No tiene CVE ni parche todavía, y se recomienda desactivar el invitado, restringir el acceso a la interfaz web y revisar la configuración del poller.",
+      "take": "Las herramientas de monitorización suelen tener acceso amplio a la red y quedan fuera del radar de parcheo. Nunca deberían exponerse sin autenticación ni ejecutar comandos construidos a partir de datos persistidos.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html"
+    },
+    {
+      "slug": "suiza-ataques-agentes-ia-infraestructuras-criticas",
+      "tag": "IA",
+      "title": "Suiza confirma los primeros ciberataques con agentes de IA que lograron entrar en infraestructuras críticas",
+      "summary": "El centro nacional de ciberseguridad suizo ha confirmado cinco ataques realizados con agentes de IA, cuatro de ellos con éxito, y dos de los tres dirigidos a operadores de infraestructuras críticas lograron acceso, aunque sin interrupciones graves. Las autoridades citan frameworks de agentes como ARTEX y CyberStrikeAI y recomiendan parchear los sistemas expuestos a internet en menos de 24 horas.",
+      "take": "Si el atacante automatiza el descubrimiento y la explotación, la ventana de parcheo de semanas deja de ser aceptable. Conviene diseñar pipelines capaces de desplegar parches de seguridad en horas y aislar lo que no se puede actualizar.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html"
+    },
+    {
+      "slug": "pcloud-pass-ciberataque-correos-expuestos",
+      "tag": "Seguridad",
+      "title": "El gestor de contraseñas pCloud Pass sufre un ataque con correos expuestos e intentos de inicio de sesión",
+      "summary": "pCloud asegura que el ataque está contenido, que solo se expuso un pequeño número de direcciones de correo y que el contenido de las bóvedas sigue cifrado con la contraseña maestra, sin afectar a su almacenamiento en la nube. Algunos usuarios recibieron avisos de nuevos dispositivos pese al doble factor, y la empresa no ha explicado cómo entraron los atacantes ni durante cuánto tiempo.",
+      "take": "Es el tercer gestor de contraseñas afectado este mes, lo que confirma que el cifrado de extremo a extremo protege las bóvedas pero no los metadatos ni el plano de autenticación. Ese plano merece el mismo nivel de aislamiento y monitorización que los propios secretos.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html"
+    }
+  ]
+}
