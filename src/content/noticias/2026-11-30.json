@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-30",
+  "items": [
+    {
+      "slug": "1password-incidente-github-cicd",
+      "tag": "Seguridad",
+      "title": "1Password detalla un incidente que empezó con la cuenta de GitHub de un empleado y llegó a su CI/CD",
+      "summary": "Un atacante usó la cuenta corporativa de GitHub de un empleado para subir código malicioso a servicios backend, que descargó datos de cuenta de parte de los clientes como nombres, correos, identificadores, claves públicas y parámetros SRP, y además copió código privado y accedió al sistema de CI/CD con secretos de infraestructura. La empresa asegura que las bóvedas, sus claves, las Secret Keys y las aplicaciones no se vieron afectadas, ha rotado las credenciales internas y ha alargado los códigos de invitación y recuperación de seis dígitos a diez caracteres alfanuméricos.",
+      "take": "Una sola identidad de desarrollador con permisos de push bastó para llegar a producción y a los secretos del pipeline. Revisiones obligatorias, firmas de commits y secretos de CI/CD con alcance mínimo y vida corta son la defensa real frente a este patrón.",
+      "source": "1Password",
+      "url": "https://1password.com/blog/update-on-nov-2026-security-incident"
+    },
+    {
+      "slug": "radware-api-cloud-waf-sin-autenticacion",
+      "tag": "Seguridad",
+      "title": "Radware sufre una brecha por una API interna de su Cloud WAF expuesta a internet sin autenticación",
+      "summary": "Un tercero accedió el 19 de noviembre a una API interna de gestión del Cloud WAF de Radware que era accesible desde internet sin autenticación, y la empresa lo detectó diez horas después. Pudieron quedar expuestos datos de contacto y, para parte de los clientes, las credenciales de exportación de logs a AWS S3, Azure Blob Storage o SFTP, por lo que se pide rotarlas y revisar los accesos a esos almacenamientos.",
+      "take": "Las APIs internas de gestión necesitan autenticación aunque se crean ocultas: la red no es un perímetro. Y cualquier credencial que entregues a un proveedor para escribir en tu cloud debe tener permisos de solo escritura sobre un destino concreto y rotarse con regularidad.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/"
+    },
+    {
+      "slug": "spring-ai-21-decisionmodel-guardrails",
+      "tag": "Java",
+      "title": "Spring AI 2.1 estrena DecisionModel para guardrails y jueces con respuestas tipadas y probabilidades",
+      "summary": "La nueva API DecisionModel responde preguntas de sí o no, elección o puntuación devolviendo probabilidades, sin pasar por un modelo de chat, y funciona con Ollama, OpenAI y System One. El proyecto comunitario Spring AI Decision Extensions 0.5.0 añade un advisor de guardrails y un juez con umbrales configurables, y en las pruebas del autor el modelo local respondió tres preguntas con una mediana de 29 ms.",
+      "take": "Separar las decisiones de control de las llamadas a un LLM generalista abarata y acelera los guardrails en el camino crítico de una petición. Conviene calibrar los umbrales con datos reales antes de fiarse de los valores por defecto.",
+      "source": "Blog de Spring",
+      "url": "https://spring.io/blog/2026/11/26/spring-ai-decision-models-guardrails-judges"
+    },
+    {
+      "slug": "simon-willison-ingenieria-agentes-codigo",
+      "tag": "IA",
+      "title": "Simon Willison: escribir código a mano se desvanece, pero el criterio de ingeniería sigue siendo imprescindible",
+      "summary": "En su segunda aparición en el podcast de Lenny Rachitsky, Willison repasa cómo los agentes de programación han cambiado la ingeniería de software en el último año. Sostiene que lo único que desaparece es teclear el código, y aborda temas como la pérdida de ventajas competitivas por defecto, el trabajo de ingeniero como gestión de agentes y los riesgos de la inyección de prompts.",
+      "take": "Si el código se genera, el valor se desplaza a definir límites, contratos y criterios de revisión, que es justo el terreno del arquitecto. La inyección de prompts debe tratarse como un riesgo de diseño, no como un detalle de implementación.",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/"
+    }
+  ]
+}
