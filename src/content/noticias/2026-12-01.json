@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-01",
+  "items": [
+    {
+      "slug": "spring-ai-session-api-sustituye-chatmemory",
+      "tag": "Java",
+      "title": "Spring AI 2.1 da por obsoleto ChatMemory y lo sustituye por la Session API, un registro de eventos solo de escritura",
+      "summary": "ChatMemory, sus repositorios y MessageChatMemoryAdvisor quedan obsoletos en Spring AI 2.1 y desaparecerán en la 3.0; su relevo es la Session API, que guarda cada conversación como un log de eventos inmutable, incluidas las llamadas a herramientas y sus resultados, y construye el contexto del modelo a partir de una vista de ese log. La migración pasa por cambiar el starter por spring-ai-starter-model-session-jdbc (PostgreSQL, MySQL, MariaDB, SQL Server o H2), usar SessionAdvisors y pasar siempre un id de sesión, ya que no existe una sesión por defecto.",
+      "take": "Es event sourcing aplicado a agentes: el historial completo queda en base de datos y el contexto se compacta sin perder nada, lo que permite harnesses sin estado y auditoría. Conviene planificar la migración y revisar el esquema con la herramienta de migraciones antes de la 3.0.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/11/30/spring-ai-chat-memory-to-session-api"
+    },
+    {
+      "slug": "erlang-otp-fallo-tls-suplantacion-servidor",
+      "tag": "Seguridad",
+      "title": "Un fallo crítico en el cliente TLS de Erlang/OTP permite suplantar servidores e interceptar tráfico cifrado",
+      "summary": "La vulnerabilidad CVE-2026-124286, con CVSS 9.1, hace que un cliente TLS 1.2 de Erlang/OTP configurado para autenticar al servidor acepte un handshake sin certificado y con un ServerKeyExchange sin firmar, lo que permite a un atacante en la ruta leer y modificar el tráfico. Afecta desde OTP 17.0 y está corregida en OTP 29.0.3, 28.5.0.9 y 27.3.4.14; usar solo TLS 1.3 evita el problema y por ahora no se conoce explotación activa.",
+      "take": "Afecta a cualquier servicio en Erlang o Elixir que llame a otras APIs por TLS, no solo a los que exponen endpoints. Es un buen recordatorio para forzar TLS 1.3 en tráfico interno y para inventariar runtimes menos habituales en la plataforma.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html"
+    },
+    {
+      "slug": "rubygems-fallo-critico-ejecucion-codigo-registro",
+      "tag": "Seguridad",
+      "title": "Un fallo crítico en RubyGems.org permitía a cualquier publicador de gemas ejecutar código en el registro",
+      "summary": "Cualquier cuenta con una API key capaz de publicar podía colar una expresión regular controlada en los metadatos de una gema, que el validador compilaba antes de comprobar la propiedad del nombre, y combinada con un fallo de memoria del motor de regex de Ruby llegaba a ejecución remota de código (GHSA-7h7w-m82c-x2xg, CVSS 9.0). El servicio ya rechaza esos campos y lee los metadatos con un cargador restringido; no hay pruebas de explotación, aunque los logs no cubren todo el periodo expuesto.",
+      "take": "Los registros de paquetes son infraestructura crítica de la cadena de suministro y deserializar YAML sin restricciones sigue siendo un vector clásico. Quien tenga un mirror o registro interno propio debe actualizarlo, y el mismo patrón aplica a Maven o npm privados.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html"
+    },
+    {
+      "slug": "doordash-desacopla-busqueda-razonamiento-llm",
+      "tag": "IA",
+      "title": "DoorDash recorta un 98% el coste de búsqueda de sus LLM separando la recuperación del razonamiento",
+      "summary": "DoorDash ha creado Decoupled Search Grounding, una pasarela compatible con MCP que normaliza resultados de varios proveedores de búsqueda, añade caché exacta y semántica y cambia de proveedor si uno falla, de forma independiente al modelo. En 7.988 consultas de retail obtuvo un 93,9% de precisión frente al 93,4% de la búsqueda nativa de Google y bajó el coste de búsqueda de 7,90 a 0,11 dólares por cada mil consultas.",
+      "take": "Es un patrón de arquitectura clásico, un gateway con adaptadores, caché y failover, aplicado a la IA para no quedar atado a un proveedor. Antes de pagar por el grounding nativo de un modelo, merece la pena medir cuánto se ahorra controlando esa capa.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/11/doordash-decoupled-search/"
+    },
+    {
+      "slug": "pinecone-pg-pinecone-busqueda-vectorial-postgresql",
+      "tag": "IA",
+      "title": "Pinecone publica pg_pinecone, una extensión open source de búsqueda vectorial para PostgreSQL",
+      "summary": "La extensión, con licencia Apache 2.0, añade búsqueda vectorial sobre columnas pgvector existentes con un índice IVF y cuantización RaBitQ, aplica los filtros durante la búsqueda y funciona dentro de la base de datos sin cuenta de Pinecone. Según sus propias pruebas, aún no verificadas por terceros, un millón de vectores de 768 dimensiones ocupa 136 MB de índice frente a 2 GB con HNSW en pgvector.",
+      "take": "Refuerza la tendencia de hacer RAG sobre el PostgreSQL que ya se opera en lugar de añadir otra base de datos especializada. Antes de adoptarla, conviene validar recall y latencia con datos propios.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/"
+    }
+  ]
+}
