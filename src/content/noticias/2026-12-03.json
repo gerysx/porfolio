@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-03",
+  "items": [
+    {
+      "slug": "hpe-networking-central-credenciales-cvss-10",
+      "tag": "Seguridad",
+      "title": "HPE corrige dos fallos con CVSS 10 por credenciales embebidas en Networking Central On-Premises",
+      "summary": "HPE ha publicado parches para 13 vulnerabilidades de Networking Central On-Premises 2.5.8.12 y anteriores, entre ellas CVE-2026-137285 y CVE-2026-137286, ambas con CVSS 10 por credenciales embebidas que permiten entrar por SSH como administrador o leer y modificar datos sensibles sin autenticarse. La corrección llega en la versión 2.5.8.13 y, según HPE, los fallos se encontraron internamente y no hay constancia de explotación.",
+      "take": "Credenciales escritas en el código siguen apareciendo en productos de red críticos, así que conviene exigir escaneo de secretos en el pipeline también a los proveedores. Las consolas de gestión deben vivir en una red aislada y nunca accesibles desde fuera.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html"
+    },
+    {
+      "slug": "ia-google-anthropic-fallo-uefi-secure-boot",
+      "tag": "Seguridad",
+      "title": "Modelos de IA de Google y Anthropic encontraron por separado un fallo de UEFI de hace 18 años que salta Secure Boot",
+      "summary": "CVE-2026-97631, con una puntuación de 9,5, afecta al código de arranque por red PXE de EDK II y permite ejecutar código antes de que cargue el sistema operativo; Google lo detectó en mayo con un flujo de revisión basado en Gemini y Anthropic en septiembre con un modelo interno no publicado. La corrección entró en EDK II el 15 de octubre, pero los fabricantes aún la están distribuyendo y Anthropic calcula entre 6 y 12 meses para que llegue a los equipos desplegados.",
+      "take": "La IA ya encuentra fallos antiguos en código de base que nadie revisa, y eso acelera el descubrimiento más que el parcheo. Hay que inventariar firmware y arranque por red en los servidores y no dar por hecho que Secure Boot cubre todo.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html"
+    },
+    {
+      "slug": "cloudflare-kitesurf-navegador-agentes-open-source",
+      "tag": "Cloud",
+      "title": "Cloudflare libera Kitesurf, su motor de navegador ligero para agentes de IA, con licencia Apache 2.0",
+      "summary": "Kitesurf funciona sobre Cloudflare Workers en lugar de contenedores con Chromium, expone el protocolo Chrome DevTools y puede ejecutarse en local con Wrangler; está construido con Blitz, Stylo y el motor JavaScript Boa. Cloudflare lo define como un proyecto en pleno desarrollo, sin soporte de vídeo ni WebGL, sin autenticación propia y, para desplegarlo en su red, requiere el plan de pago de Workers.",
+      "take": "Sustituir Chromium completo por un motor ligero puede abaratar mucho los agentes que navegan, pero aún no sirve para sesiones autenticadas. Si se despliega, la autenticación y el control de acceso corren por cuenta de quien lo use.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/"
+    },
+    {
+      "slug": "aws-strands-factory-agentes-ingenieria-autonoma",
+      "tag": "IA",
+      "title": "AWS publica Strands Factory, una arquitectura de referencia para que agentes resuelvan issues y revisen PR",
+      "summary": "El equipo de Strands ha liberado Strands Factory, un sistema experimental de agentes que clasifica issues, reproduce y corrige bugs, revisa pull requests y hace limpieza periódica del código, desplegado en la cuenta AWS del cliente sobre Bedrock AgentCore. El agente que guarda las credenciales no tiene shell, los comandos se ejecutan en un sandbox aparte y un agente crítico puede devolver el trabajo hasta tres veces según los criterios de un fichero GOALS.md.",
+      "take": "El diseño es una buena referencia de separación de privilegios: credenciales y ejecución de comandos en sitios distintos. Aun así, AWS insiste en cuenta dedicada, identidad de GitHub acotada y aprobación humana en ramas protegidas, que es el mínimo para meter agentes en un repositorio real.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/aws-strands-rust-preview/"
+    },
+    {
+      "slug": "kent-beck-qcon-features-futures-ia",
+      "tag": "IA",
+      "title": "Kent Beck avisa en QCon de que las herramientas de IA agotan las opciones de futuro de un sistema más rápido que nunca",
+      "summary": "En QCon San Francisco 2026, Kent Beck defendió que el valor de un proyecto son sus funcionalidades más sus \"futuros\", es decir, todo lo que se podrá hacer después, y que la IA permite a una sola persona llegar en horas, con unos 150 dólares en tokens, a un bloqueo que antes costaba años a un equipo. Propuso alternar la entrega de funcionalidades con inversión en esos futuros, como la refactorización.",
+      "take": "Con agentes que generan código a gran velocidad, la deuda técnica también se acumula a gran velocidad. Reservar ciclos explícitos para refactorizar y proteger la arquitectura pasa a ser una decisión de negocio, no un lujo.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/qcon-sf-kent-beck-features/"
+    }
+  ]
+}
