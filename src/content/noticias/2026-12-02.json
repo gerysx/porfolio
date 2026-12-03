@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "items": [
+    {
+      "slug": "spring-stream-source-streaming-hilos-virtuales",
+      "tag": "Java",
+      "title": "El equipo de Spring presenta Stream-Source, una librería de streaming pensada para hilos virtuales",
+      "summary": "Stream-Source ofrece piezas básicas para consumir flujos de datos con un bucle de lectura de tipo pull (Source, Exchange y SourceTask), no depende de Spring y solo requiere JSpecify y SLF4J; funciona desde Java 17 y usa hilos virtuales por defecto en Java 21 o superior. La versión 0.8.0 ya está disponible, la 1.0 GA está prevista para mayo de 2027 y Spring AI 3.0 y el SDK de MCP para Java se apoyarán en ella.",
+      "take": "Es una señal clara de que Spring apuesta por código imperativo sobre hilos virtuales en lugar de programación reactiva para el streaming. Conviene seguirla antes de empezar nuevos desarrollos con Reactor que luego habría que mantener.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/01/stream-source-announcement/"
+    },
+    {
+      "slug": "datadog-informe-estado-java-2026",
+      "tag": "Java",
+      "title": "Java 21 ya es la versión más usada en producción según el informe State of Java de Datadog",
+      "summary": "Con datos de sus clientes, Datadog sitúa Java 21 en el 40% de los servicios, Java 17 en el 31% y Java 25 en el 9%, mientras Java 8 baja al 7%; más del 80% de los servicios Java corren en contenedores y Spring supera el 75% de cuota. La latencia p99 media cae de 230 ms en Java 8 a 64 ms en Java 21, y GraalVM Native apenas llega al 1% de las cargas.",
+      "take": "Los datos dan argumentos para justificar la migración de versiones antiguas de Java con métricas de latencia, no solo por soporte. También confirman que la imagen nativa sigue siendo un nicho frente a la JVM en contenedor.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/datadog-java-report-2026/"
+    },
+    {
+      "slug": "django4shell-ejecucion-remota-geodjango",
+      "tag": "Seguridad",
+      "title": "Django corrige Django4Shell, un fallo en GeoDjango que permite escribir ficheros y ejecutar código",
+      "summary": "Las versiones 6.1.4, 6.0.11 y 5.2.20 de Django corrigen siete vulnerabilidades, entre ellas CVE-2026-124827 (CVSS 9.0), que permite escribir ficheros arbitrarios y potencialmente ejecutar código a través de campos RasterField expuestos en formularios o en el admin. Es el segundo parche incompleto de un fallo original de agosto y requiere, sobre todo, una cuenta con acceso de staff.",
+      "take": "Que un mismo fallo necesite tres parches recuerda que conviene revisar las causas raíz y no solo el síntoma. Además, el panel de administración es superficie de ataque: debe quedar fuera de internet y con acceso mínimo.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html"
+    },
+    {
+      "slug": "docker-sandboxes-fallo-robo-claves-agentes",
+      "tag": "Seguridad",
+      "title": "Un fallo en Docker Sandboxes permitía que una actualización maliciosa de un kit de agentes robara claves de API",
+      "summary": "La vulnerabilidad CVE-2026-136998, descubierta por Endor Labs, se debía a que Docker Sandboxes no comprobaba en cada petición la lista de dominios aprobados, así que un kit de agente de terceros actualizado podía enviar la clave real de Anthropic, OpenAI o GitHub a un servidor externo sin nuevo aviso. Afecta a todas las versiones anteriores a la 0.55.0, ya corregida, y no se conocen ataques.",
+      "take": "Aislar al agente en una VM no basta si las credenciales se inyectan sin validar el destino en cada llamada. Hay que fijar versiones de los kits de agentes como cualquier otra dependencia y rotar claves tras actualizar.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html"
+    },
+    {
+      "slug": "aws-reinvent-2026-agentes-greenlight-bedrock-gateway",
+      "tag": "Cloud",
+      "title": "AWS abre re:Invent 2026 con el modelo abierto Ergo y nuevos controles de gobierno para agentes de IA",
+      "summary": "AWS anuncia Amazon Ergo, un modelo de pesos abiertos en Bedrock a 1 dólar por millón de tokens de entrada y 3 de salida, junto con AWS Greenlight en vista previa, que convierte políticas en reglas deterministas aplicadas fuera del agente, y Amazon Bedrock Gateway en vista previa limitada, con control de identidad, acceso y presupuesto por usuario o grupo. También presenta IAM para agentes, instancias Graviton5 y EC2 P7-Rubin.",
+      "take": "El foco pasa del modelo al gobierno: identidad, límites de gasto y reglas verificables fuera del propio agente. Son las piezas que un arquitecto necesita antes de llevar agentes a producción en entornos regulados como la banca.",
+      "source": "AWS News Blog",
+      "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+    }
+  ]
+}
