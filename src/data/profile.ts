@@ -163,9 +163,9 @@ export const PROJECTS: Project[] = [
   {
     title: "Entrena con Gery",
     description:
-      "PWA de entrenamiento personal, instalable en el móvil, que conecta a un entrenador con sus clientes. Planes por semanas (o importados desde Excel) con pesos iniciales estimados y progresión automática por RIR; el cliente sigue cada sesión paso a paso con foto, vídeo y lo que hizo la semana anterior. Panel de entrenador, suscripciones con avisos de renovación, chat con mensajes que caducan, notificaciones push y seguridad reforzada con RLS, validación y tests. Concepción del producto, diseño UX/UI y desarrollo completo.",
+      "PWA en producción para entrenadores personales y sus clientes: sustituye el Excel de planificación, el cliente registra cada serie desde el móvil y la app calcula el peso de la semana siguiente. React y TypeScript con Vite, uso sin conexión, Supabase (PostgreSQL con seguridad a nivel de fila y funciones en Deno), asistente con la API de Claude, passkeys y Web Push. CI/CD en GitHub Actions con tests end-to-end en Playwright. Arquitectura, modelo de datos, desarrollo full-stack y despliegue.",
     image: "/projects/entrena-con-gery.webp",
-    tags: ["React", "Vite", "Supabase", "PWA", "Vercel", "GitHub Actions"],
+    tags: ["React", "TypeScript", "Supabase", "PostgreSQL", "Claude API", "WebAuthn", "Playwright"],
     link: "https://entrenacongery.com/",
     featured: true,
   },
