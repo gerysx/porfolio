@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "items": [
+    {
+      "slug": "spring-ai-agent-agentes-tipados-java-kotlin",
+      "tag": "Java",
+      "title": "Spring presenta Spring AI Agent, una base tipada para construir agentes de IA en Java y Kotlin",
+      "summary": "El equipo de Spring ha publicado la versión 0.8.0 de Spring AI Agent, un conjunto de módulos sobre Spring AI 2.1 con una abstracción genérica Agent<I, O>, orquestación tipada en grafos, cliente y servidor del protocolo A2A y funciones de sesión y checkpoints para dar durabilidad. Se incuba en un repositorio experimental desarrollado junto a JetBrains y la idea es integrarlo en Spring AI 3.0, previsto para mayo de 2027.",
+      "take": "Tipar las entradas y salidas de los agentes y componerlos en grafos acerca los sistemas con IA a la forma habitual de diseñar servicios en Spring. Siendo experimental, toca probarlo y dar feedback ahora, pero sin llevarlo todavía a producción.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/"
+    },
+    {
+      "slug": "teamcity-bypass-autenticacion-agentes-build",
+      "tag": "Seguridad",
+      "title": "Un fallo crítico en TeamCity permite suplantar agentes de build sin autenticarse",
+      "summary": "JetBrains ha corregido CVE-2026-136858, con CVSS 9.1, que permite a un atacante con acceso HTTP(S) al servidor hacerse pasar por un agente autorizado, interceptar builds, leer secretos y alterar artefactos en todas las versiones de TeamCity On-Premises. Está corregido en 2026.1.7, 2026.2.3 y 2026.3, hay un plugin de parche para versiones desde la 2021.2 y no consta explotación activa.",
+      "take": "El servidor de CI tiene acceso a secretos y decide qué se despliega, así que un fallo así es un riesgo directo de cadena de suministro. Además de parchear, conviene limitar en el proxy qué IP pueden registrarse como agentes y rotar los secretos expuestos.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html"
+    },
+    {
+      "slug": "linux-netfilter-ipv6-fallo-21-anos-firewall",
+      "tag": "Seguridad",
+      "title": "Un fallo de 21 años en el kernel de Linux permite saltarse el firewall con paquetes IPv6 fragmentados",
+      "summary": "CVE-2026-139281, calificado como crítico con 9.1 por Red Hat, está en el seguimiento de conexiones de Netfilter desde 2006: con muchas cabeceras de extensión IPv6, un contador se desborda y conntrack registra un puerto distinto del que realmente recibe el paquete. Ya hay versiones corregidas en todas las ramas estables, como 6.6.163 y 6.12.119, mientras Debian y Ubuntu aún no habían publicado parches para todas sus versiones.",
+      "take": "Las reglas con estado de iptables y nftables son la base de muchas políticas de red en servidores y nodos de Kubernetes, y este fallo las vuelve poco fiables. Hay que revisar las versiones del kernel de la flota y desactivar IPv6 donde no se use.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html"
+    },
+    {
+      "slug": "digitalocean-microvms-agentes-pausa-reanudacion",
+      "tag": "Cloud",
+      "title": "DigitalOcean lanza MicroVMs, máquinas virtuales aisladas que se pausan y reanudan en milisegundos para agentes de IA",
+      "summary": "DigitalOcean ha puesto en disponibilidad general sus MicroVMs, basadas en Firecracker, en las que cada sesión tiene su propio kernel y la máquina se pausa conservando el estado cuando el agente está inactivo, sin coste de cómputo mientras tanto. Incluyen inyección de credenciales con enfoque zero trust, checkpoints, recuperación automática y red privada, y compiten con AWS Lambda MicroVMs, Google Agent Compute Engine y Cloudflare Sandboxes.",
+      "take": "Ejecutar el código que generan los agentes exige un aislamiento más fuerte que un contenedor, y las microVM se están convirtiendo en el estándar para ello. Que todos los grandes ofrezcan algo parecido facilita elegir proveedor por precio y latencia sin cambiar de modelo de seguridad.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/digitalocean-microvms/"
+    }
+  ]
+}
