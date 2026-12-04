@@ -131,6 +131,15 @@ export const STACK = [
 
 export const PROJECTS: Project[] = [
   {
+    title: "Entrena con Gery",
+    description:
+      "Personal training PWA, installable on your phone, that connects a trainer with their clients. Week-by-week plans (or imported from Excel) with estimated starting weights and automatic RIR-based progression; clients follow each session step by step with a photo, a video and what they did the week before. Trainer dashboard, subscriptions with renewal reminders, chat with expiring messages, push notifications and hardened security with RLS, validation and tests. Product concept, UX/UI design and full development.",
+    image: "/projects/entrena-con-gery.webp",
+    tags: ["React", "Vite", "Supabase", "PWA", "Vercel", "GitHub Actions"],
+    link: "https://entrenacongery.com/",
+    featured: true,
+  },
+  {
     title: "Professional investment website",
     description:
       "Professional portfolio for an investment analyst with the EFA accreditation. Indices, stock quotes and market news that update themselves every few hours with GitHub Actions, a company search and calculator served from a Cloudflare Worker, and a downloadable CV. No admin panel: everything runs on its own.",
@@ -149,13 +158,6 @@ export const PROJECTS: Project[] = [
     link: "https://erp-ventas-frontend.onrender.com/",
     github: "https://github.com/gerysx/erp-ventas-frontend",
     featured: true,
-  },
-  {
-    title: "MyEcommerce",
-    description: "Online shop with Spring Boot, Thymeleaf and MySQL: users, cart, orders and inventory.",
-    image: "/projects/ecommerce.webp",
-    tags: ["Spring Boot", "Thymeleaf", "MySQL"],
-    github: "https://github.com/gerysx/spring-ecommerce",
   },
   {
     title: "Small business app",

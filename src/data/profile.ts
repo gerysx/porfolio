@@ -161,6 +161,15 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    title: "Entrena con Gery",
+    description:
+      "PWA de entrenamiento personal, instalable en el móvil, que conecta a un entrenador con sus clientes. Planes por semanas (o importados desde Excel) con pesos iniciales estimados y progresión automática por RIR; el cliente sigue cada sesión paso a paso con foto, vídeo y lo que hizo la semana anterior. Panel de entrenador, suscripciones con avisos de renovación, chat con mensajes que caducan, notificaciones push y seguridad reforzada con RLS, validación y tests. Concepción del producto, diseño UX/UI y desarrollo completo.",
+    image: "/projects/entrena-con-gery.webp",
+    tags: ["React", "Vite", "Supabase", "PWA", "Vercel", "GitHub Actions"],
+    link: "https://entrenacongery.com/",
+    featured: true,
+  },
+  {
     title: "Web profesional de inversión",
     description:
       "Porfolio profesional para un analista de inversiones con acreditación EFA. Índices, cotizaciones y noticias de mercados que se actualizan solas cada pocas horas con GitHub Actions, buscador de empresas y calculadora servidos desde un Worker de Cloudflare, y CV descargable. Sin panel de administración: todo funciona de forma autónoma.",
@@ -179,14 +188,6 @@ export const PROJECTS: Project[] = [
     link: "https://erp-ventas-frontend.onrender.com/",
     github: "https://github.com/gerysx/erp-ventas-frontend",
     featured: true,
-  },
-  {
-    title: "MyEcommerce",
-    description:
-      "Tienda online con Spring Boot, Thymeleaf y MySQL: usuarios, carrito, pedidos e inventario.",
-    image: "/projects/ecommerce.webp",
-    tags: ["Spring Boot", "Thymeleaf", "MySQL"],
-    github: "https://github.com/gerysx/spring-ecommerce",
   },
   {
     title: "App para microemprendimientos",
