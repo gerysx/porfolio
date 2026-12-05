@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-05",
+  "items": [
+    {
+      "slug": "spring-vault-managed-secret-rotacion-credenciales",
+      "tag": "Java",
+      "title": "Spring Vault 4.1 añade ManagedSecret para reaccionar a la rotación de credenciales",
+      "summary": "Spring Vault 4.1 incorpora ManagedSecret, una API que une en un solo punto la declaración de un secreto de Vault y el componente que lo consume, que recibe un aviso cada vez que el secreto se crea o se rota, con un manejador opcional para los errores. El equipo de Spring explica que con el backend de base de datos de Spring Cloud Vault el secreto inicial llega durante la importación de configuración, así que estos beans solo reciben las rotaciones y los fallos.",
+      "take": "Rotar credenciales de base de datos sin cortar los pools de conexiones es uno de los puntos más delicados de llevar Vault a producción. Tener un patrón oficial para propagar el cambio al pool, como HikariCP, evita soluciones caseras distintas en cada microservicio.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/04/vault-managed-secrets-revisited"
+    },
+    {
+      "slug": "nsa-migracion-inmediata-criptografia-poscuantica",
+      "tag": "Seguridad",
+      "title": "La NSA pide acelerar ya la migración a criptografía poscuántica tras descubrimientos privados de empresas de IA",
+      "summary": "La NSA ha pedido a propietarios y proveedores de sistemas de seguridad nacional de EE. UU. que aceleren de inmediato el paso a algoritmos poscuánticos como ML-KEM y ML-DSA, tras recibir de laboratorios de IA hallazgos no publicados que afectan a sistemas criptográficos en uso, aunque junto a CISA aclara que no suponen una amenaza inmediata ni generalizada. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle han respaldado la recomendación.",
+      "take": "Pasar a TLS 1.3 con intercambio de claves poscuántico, hacer inventario de dónde se usa criptografía de clave pública y diseñar para poder cambiar de algoritmo deja de ser un plan a 2035. En sectores como la banca, donde los datos cifrados de hoy siguen siendo sensibles en diez años, conviene incluirlo ya en la hoja de ruta de arquitectura.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html"
+    },
+    {
+      "slug": "servidores-mcp-falsos-github-malware-agentes-ia",
+      "tag": "IA",
+      "title": "Servidores MCP falsos en GitHub infectan a usuarios de Claude, Cursor y Cline con malware que roba criptomonedas",
+      "summary": "La firma Apiiro ha descubierto una campaña con 36 repositorios que se hacían pasar por bots de trading y servidores MCP de exchanges y que, al conectarlos a un agente de programación, lanzaban una tarea oculta antes de la primera llamada a una herramienta, saltándose así las confirmaciones. Los atacantes manipularon la búsqueda de GitHub con más de mil cuentas creadas en lote y recibieron unos 49.900 dólares en sus direcciones.",
+      "take": "Un servidor MCP es código que se ejecuta con los permisos del desarrollador, y las confirmaciones del agente no protegen de lo que ocurre al arrancarlo. Conviene tratarlos como cualquier dependencia: lista de servidores aprobados, revisión del código y ejecución aislada.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html"
+    },
+    {
+      "slug": "aurora-postgresql-ramas-base-de-datos-agentes",
+      "tag": "Cloud",
+      "title": "AWS presenta ramas de base de datos para Aurora PostgreSQL y lleva DuckDB a Athena",
+      "summary": "AWS ha anunciado en vista previa el branching de Aurora PostgreSQL, que crea copias aisladas de la base de datos de producción para desarrolladores y agentes de IA heredando la seguridad, los permisos y el enmascaramiento dinámico de datos del clúster original. En el mismo paquete llegan los data groups con clave de cifrado propia, la replicación continua hacia tablas Iceberg en S3 y un Athena basado en DuckDB que promete consultas hasta el doble de rápidas.",
+      "take": "Probar migraciones y cambios de esquema contra una copia realista sin tocar producción ni exponer datos sensibles es justo lo que faltaba en muchos pipelines. Que el enmascaramiento se herede por defecto hace viable dar esas ramas a agentes y entornos efímeros de CI.",
+      "source": "AWS News Blog",
+      "url": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/"
+    },
+    {
+      "slug": "airbus-asml-bmw-alianza-soberania-tecnologica-europa",
+      "tag": "Industria",
+      "title": "Airbus, ASML, BMW, SAP y otras cuatro empresas presentan proyectos conjuntos para reducir la dependencia tecnológica de Europa",
+      "summary": "En la Tech Creators Summit de París, ocho compañías europeas, entre ellas Mistral, SAP, Siemens, Nokia y Ericsson, han presentado proyectos comunes en chips para IA industrial, infraestructura de computación a gran escala, agentes industriales y redes móviles. El calendario prevé una alianza industrial en enero de 2027 y los primeros diseños de chips avanzados en 2028, mientras la UE sigue dependiendo de proveedores externos para más del 80% de sus productos y servicios digitales.",
+      "take": "La soberanía digital ya influye en las decisiones de proveedor cloud y de residencia de datos, sobre todo en banca y sector público. Conviene diseñar arquitecturas que no queden atadas a un único hiperescalar para poder adaptarse si cambian los requisitos regulatorios.",
+      "source": "Xataka",
+      "url": "https://www.xataka.com/empresas-y-economia/europa-lleva-anos-hablando-su-dependencia-tecnologica-airbus-asml-bmw-quieren-empezar-a-resolverla-juntos"
+    }
+  ]
+}
