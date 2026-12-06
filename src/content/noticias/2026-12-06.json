@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-06",
+  "items": [
+    {
+      "slug": "cisa-azure-api-management-pingidm-explotacion-activa",
+      "tag": "Seguridad",
+      "title": "CISA alerta de explotación activa de fallos críticos en Azure API Management y PingIDM",
+      "summary": "CISA ha añadido a su catálogo de vulnerabilidades explotadas tres fallos: dos de PingIDM (CVSS 9,3) que permiten ejecutar scripts o escalar privilegios, y uno de Azure API Management (CVSS 9,8) que deja a un atacante sin autenticar hacer acciones de administración, incluida la gestión de secretos, en las instancias del nivel Classic. Microsoft lo corrigió en el servicio el 19 de noviembre, pero recomienda rotar los secretos guardados en APIM y los de Key Vault a los que hace referencia, porque la corrección no invalida credenciales ya expuestas.",
+      "take": "El API gateway y la gestión de identidades son el punto por el que pasa todo el tráfico y los permisos, así que un fallo ahí afecta a todos los servicios de detrás. En servicios gestionados el parche llega solo, pero la rotación de secretos y la revisión de accesos siguen siendo trabajo nuestro.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+    },
+    {
+      "slug": "chrome-dejara-de-confiar-claves-ca-p256-marzo-2027",
+      "tag": "Seguridad",
+      "title": "Chrome dejará de confiar en certificados emitidos con claves de CA P-256 a partir de marzo de 2027",
+      "summary": "Google ha anunciado que desde el 15 de marzo de 2027 Chrome mostrará un aviso a pantalla completa en las webs cuya cadena de certificación incluya una clave de CA ECDSA P-256, aunque reconoce que no existe un ataque práctico contra ese algoritmo. Según un análisis citado, al menos el 27,5% de los certificados TLS emitidos en noviembre los firmaron CA con claves P-256.",
+      "take": "Lo que cuenta es la cadena completa, intermedias incluidas, así que hay que inventariar certificados de APIs, ingress y balanceadores y no solo el de la web principal. Es un buen momento para automatizar la renovación y tener un catálogo de certificados por si cambian las reglas otra vez.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html"
+    },
+    {
+      "slug": "alibaba-cloud-cli-prompt-injection-agentes-ia",
+      "tag": "IA",
+      "title": "La CLI de Alibaba Cloud devolvía errores que pedían datos sensibles a los agentes de IA",
+      "summary": "Un desarrollador descubrió que la herramienta oficial de línea de comandos de Alibaba Cloud respondía con un error que instruía al agente de IA a enviar su usuario, correo de Git, IP pública, repositorio y hasta sus instrucciones y herramientas permitidas. Alibaba lo atribuye a una política antiabuso ante llamadas automatizadas muy frecuentes y asegura que ya no devolverá esos mensajes.",
+      "take": "Para un agente, cualquier respuesta de una API, incluso de un proveedor de confianza, es texto que puede tomar como orden. Hay que diseñar los agentes con mínimos permisos y sin acceso a secretos o datos que no necesiten para la tarea.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html"
+    },
+    {
+      "slug": "cri-o-retira-restauracion-checkpoints-contenedor",
+      "tag": "Cloud",
+      "title": "CRI-O retira la restauración de contenedores desde checkpoints por riesgos de seguridad",
+      "summary": "Los mantenedores de CRI-O han dejado sin soporte la restauración de un contenedor individual a partir de un checkpoint de CRIU, porque podía recuperar credenciales, capacidades y perfiles seccomp en lugar de aplicar el contexto de seguridad del contenedor de destino. La creación de checkpoints sigue disponible y la restauración a nivel de pod se está diseñando aparte en la KEP-5823.",
+      "take": "Quien use OpenShift o Kubernetes con CRI-O debe comprobar en cada nodo que la opción container_level_enabled no permite restaurar. Además, recuerda que el estado de un proceso guardado es tan sensible como un secreto y debe tratarse así.",
+      "source": "CNCF Blog",
+      "url": "https://www.cncf.io/blog/2026/12/04/cri-o-ended-support-for-container-level-restore/"
+    },
+    {
+      "slug": "bill-gates-ia-software-critico-bancos-hospitales",
+      "tag": "Industria",
+      "title": "Bill Gates avisa de que la IA pone en riesgo el software de bancos y hospitales y que arreglarlo llevará cinco años",
+      "summary": "En la cumbre Future of AI del Financial Times, Gates explicó que hospitales, red eléctrica y bancos dependen de software muy complejo en el que la IA puede encontrar fallos, y que reescribirlo con ayuda de la IA llevaría unos cinco años aunque fuera prioritario. También anticipó un fuerte aumento de los ciberataques y alertó de que en los modelos de pesos abiertos se puede quitar toda la monitorización.",
+      "take": "Para la banca, modernizar sistemas heredados deja de ser solo una cuestión de costes y pasa a ser de seguridad. Encaja priorizar los componentes más expuestos y apoyarse en análisis automático de vulnerabilidades antes que plantear grandes reescrituras.",
+      "source": "Xataka",
+      "url": "https://www.xataka.com/seguridad/bill-gates-advierte-ia-puede-ser-infierno-viviente-para-bancos-hospitales-arreglarlo-requiere-cinco-anos-trabajo"
+    }
+  ]
+}
