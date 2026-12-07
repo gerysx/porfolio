@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-07",
+  "items": [
+    {
+      "slug": "datadog-pg-proxy-pooling-routing-postgresql",
+      "tag": "Cloud",
+      "title": "Datadog libera PG Proxy, un proxy en Go que une pooling y enrutado para PostgreSQL",
+      "summary": "Datadog ha publicado como open source PG Proxy, un proxy y pool de conexiones a nivel de transacción que mantiene las sentencias preparadas con nombre y puede mandar las transacciones de solo lectura a réplicas y las escrituras al primario. Sustituye la mezcla de conexiones directas, PgBouncer, HAProxy y Envoy que usaban y hoy atiende miles de hosts, más de 600.000 conexiones abiertas y unos 4 billones de mensajes al mes.",
+      "take": "Tener un único punto estable delante de la base de datos permite migrar o cambiar réplicas sin tocar DNS ni configuración de las aplicaciones a la vez. Además, aprovechar varios núcleos y soportar sentencias preparadas con pooling por transacción cubre dos limitaciones clásicas de PgBouncer.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/datadog-pg-proxy/"
+    },
+    {
+      "slug": "cloudflare-quepaxa-consenso-sin-lider",
+      "tag": "Cloud",
+      "title": "Cloudflare adopta QuePaxa, un algoritmo de consenso que no depende de un líder estable",
+      "summary": "Cloudflare usa QuePaxa, un algoritmo de la EPFL presentado en SOSP 2023, en Meerkat, su servicio experimental de consenso para coordinar infraestructura repartida por todo el mundo. En sus pruebas con servidores en casi todos los continentes, el servicio siguió procesando peticiones cuando el líder caía, se desconectaba o se volvía lento.",
+      "take": "Raft y Multi-Paxos funcionan bien en un centro de datos, pero en redes de área amplia la elección de líder introduce parones. Aquí el precio de sospechar mal de un fallo es perder rendimiento en lugar de disponibilidad, un intercambio que conviene conocer al diseñar sistemas multirregión.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/"
+    },
+    {
+      "slug": "fbi-ataques-frameworks-ia-autonomos",
+      "tag": "Seguridad",
+      "title": "El FBI alerta de que los atacantes usan frameworks de IA autónomos contra gobiernos e infraestructuras críticas",
+      "summary": "El FBI amplió el 5 de diciembre su aviso sobre herramientas que automatizan una intrusión desde el reconocimiento hasta el robo de datos, como ARTEX, una herramienta open source de pentesting que GitHub retiró en octubre pero de la que hay miles de consolas expuestas. CISA nombra cinco de estos frameworks y recomienda reducir la exposición, MFA resistente a phishing, credenciales de corta duración, limitar la tasa de las APIs y logs a prueba de manipulación.",
+      "take": "Si el atacante va a velocidad de máquina, las defensas tienen que estar en la arquitectura: segmentación, mínimo privilegio y rate limiting en los gateways. Indicadores como ráfagas de llamadas a APIs o cuentas creadas en segundos deberían tener alertas en la observabilidad.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+    },
+    {
+      "slug": "veeam-openemr-vulnerabilidades-explotadas",
+      "tag": "Seguridad",
+      "title": "Atacantes explotan fallos críticos en la consola de Veeam y en el sistema sanitario OpenEMR",
+      "summary": "El centro de ciberseguridad de Canadá avisa de la explotación de dos fallos de Veeam Service Provider Console, uno que permite escribir ficheros y ejecutar código (CVSS 9,0) y otro que deja suplantar a un agente sin autenticarse (CVSS 9,5), corregidos en la versión de agosto. VulnCheck, por su parte, registró más de 1.000 ataques contra ocho fallos de OpenEMR desde el 9 de noviembre, con robo de credenciales de base de datos, web shells y puertas traseras SSH.",
+      "take": "Las consolas de backup y gestión son objetivo prioritario porque guardan credenciales de muchos sistemas a la vez. Conviene que no estén expuestas a internet y que sus parches entren en el mismo ciclo que el resto de componentes críticos.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+    },
+    {
+      "slug": "uber-autoclean-agentes-limpieza-feature-flags",
+      "tag": "IA",
+      "title": "Uber elimina más de un millón de líneas de código y 16.000 feature flags con agentes de IA",
+      "summary": "AutoClean, el sistema de agentes de Uber, localiza flags que ya se pueden retirar, reescribe el código con un motor de transformación estructural vía MCP y repara los fallos de CI con arreglos deterministas antes que con agentes. Después, un conjunto de revisores automáticos comprueba que el cambio no altera el comportamiento y el equipo propietario decide si se fusiona.",
+      "take": "El patrón es aplicable a cualquier deuda técnica repetitiva: herramientas deterministas para las reescrituras, IA para las decisiones de propagación y una persona con la última palabra. Limitar el alcance de cada agente, por ejemplo que el que arregla tests no toque código de producción, es la parte que más vale copiar.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/"
+    }
+  ]
+}
