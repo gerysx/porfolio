@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-08",
+  "items": [
+    {
+      "slug": "exchange-zero-day-owa-sin-parche",
+      "tag": "Seguridad",
+      "title": "Microsoft confirma un zero-day explotado en Exchange Server que aún no tiene parche",
+      "summary": "El fallo CVE-2026-145693 (CVSS 9,3) es un XSS en Outlook Web Access: basta con que la víctima abra un correo preparado para que se ejecute JavaScript en su sesión de webmail, sin que el atacante necesite cuenta. Afecta a Exchange Server Subscription Edition, mientras que Exchange 2016 y 2019 no recibirán arreglo y Microsoft pide activar la mitigación temporal publicada en mayo hasta que salga el parche definitivo.",
+      "take": "Mantener versiones fuera de soporte deja a la organización expuesta sin solución posible, así que el ciclo de vida de cada componente tiene que estar en el inventario de arquitectura. También recuerda revisar que ninguna mitigación automática se haya quedado bloqueada tras una actualización.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+    },
+    {
+      "slug": "apache-submarine-vulnerabilidad-critica-proyecto-retirado",
+      "tag": "Seguridad",
+      "title": "Apache avisa de un fallo crítico en Submarine que nunca se corregirá porque el proyecto está retirado",
+      "summary": "CVE-2026-129817 (CVSS 9,8) permite saltarse la autorización de la API de Apache Submarine, una plataforma para entrenar y desplegar modelos de ML sobre Kubernetes y YARN, en todas sus versiones. Como el proyecto pasó al Apache Attic en julio de 2024 no habrá parche, y se recomienda restringir el acceso, auditar los logs de la API y migrar a alternativas como Kubeflow, MLflow, Ray o KServe.",
+      "take": "Las dependencias abandonadas son deuda de seguridad que no avisa: conviene vigilar el estado de mantenimiento de cada proyecto open source igual que se vigilan sus CVE. Tener un plan de salida antes de que el proyecto muera evita migraciones con prisas.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+    },
+    {
+      "slug": "azure-horizondb-postgresql-disponibilidad-general",
+      "tag": "Cloud",
+      "title": "Azure HorizonDB llega a disponibilidad general con búsqueda vectorial y funciones de IA dentro de PostgreSQL",
+      "summary": "HorizonDB es una base de datos gestionada compatible con PostgreSQL que separa cómputo y almacenamiento: el nodo de escritura solo envía el WAL y hasta 15 réplicas de lectura comparten una única copia de los datos, con bases de hasta 128 TB. Ya está disponible en 13 regiones e incluye pgvector con índices DiskANN, ranking BM25 y funciones como ai.embed() o ai.generate(), aunque de momento sin réplicas entre regiones ni pooler de conexiones integrado.",
+      "take": "Las limitaciones de lanzamiento pesan tanto como las novedades: sin lectores en otra región, la recuperación ante desastres depende de restaurar backups, y eso cambia el RTO que se puede prometer. Meter llamadas a modelos dentro de la base de datos también obliga a pensar en latencia y costes por consulta.",
+      "source": "InfoQ",
+      "url": "https://infoq.com/news/2026/12/azure-horizondb-postgresql-ga"
+    },
+    {
+      "slug": "aws-context-grafo-negocio-agentes-ga",
+      "tag": "IA",
+      "title": "AWS Context, el grafo que explica a los agentes de IA qué significan los datos de la empresa, ya está disponible",
+      "summary": "AWS Context construye un grafo compartido que relaciona datos, términos de negocio, cálculos y políticas, y los agentes lo consultan mediante herramientas MCP con los permisos IAM de quien pregunta. Crear y guardar el grafo no tiene coste adicional para servicios como Aurora, RDS, DynamoDB o Athena, y en pruebas iniciales BBVA pasó del 54% al 89% de respuestas correctas sobre riesgo de impago.",
+      "take": "La precisión de un agente depende más del contexto de negocio que del modelo, y modelarlo como un activo gobernado, con revisión humana y trazabilidad hasta la fuente, encaja con las prácticas de gobierno del dato. Que respete los permisos del usuario es clave para usarlo en entornos regulados como la banca.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/aws-context-ga/"
+    },
+    {
+      "slug": "chainguard-thwart-plantillas-seguras-spring",
+      "tag": "Java",
+      "title": "Chainguard presenta Thwart, un motor de plantillas para Spring que elimina la inyección de plantillas por diseño",
+      "summary": "Thwart compila las plantillas a código Java en tiempo de build, de modo que en ejecución no se interpreta ninguna plantilla y solo se pueden leer los parámetros tipados que cada una declara. Mantiene una sintaxis parecida a Thymeleaf, admite Java 8+ y Spring Boot 1.5+ (no WebFlux), puede convivir con el motor actual para migrar página a página y se publica como prototipo con licencia Apache 2.0.",
+      "take": "Eliminar una clase entera de vulnerabilidades desde el diseño es más barato que perseguirla con escáneres en cada release. Para aplicaciones Spring MVC heredadas, la migración gradual y el comparador de páginas reducen el riesgo de adoptarlo.",
+      "source": "Chainguard",
+      "url": "https://www.chainguard.dev/unchained/project-theseus-thwart-removes-template-injection-from-java-web-apps"
+    }
+  ]
+}
