@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-09",
+  "items": [
+    {
+      "slug": "hashicorp-ataque-ci-pausar-actualizaciones-terraform-vault",
+      "tag": "Seguridad",
+      "title": "HashiCorp pide pausar las actualizaciones automáticas de Terraform y Vault tras un ataque a su CI",
+      "summary": "Durante unas seis horas, dos cuentas bot de HashiCorp subieron ramas con código para robar secretos a 12 repositorios, entre ellos Vault, Packer y los providers de Terraform para AWS, Google Cloud y Azure, y en al menos cuatro los secretos llegaron a servidores del atacante. La compañía asegura que no ha visto releases comprometidas, pero recomienda fijar versiones con los ficheros de lock y evitar actualizaciones automáticas hasta rotar sus credenciales de firma.",
+      "take": "La cadena de suministro de la infraestructura como código es tan crítica como la del código de aplicación: los lock files y un proceso controlado de promoción de versiones son la defensa real. También demuestra que las cuentas de servicio del CI necesitan permisos mínimos y monitorización como cualquier usuario privilegiado.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html"
+    },
+    {
+      "slug": "latitude-sh-apaga-maquinas-virtuales-incidente-seguridad",
+      "tag": "Cloud",
+      "title": "El proveedor cloud Latitude.sh apaga sus máquinas virtuales y pide rotar credenciales tras un incidente de seguridad",
+      "summary": "Latitude.sh desconectó el 7 de diciembre su API de gestión, lo que dejó sin servicio el panel, la CLI y el provider de Terraform, y después apagó todas las máquinas virtuales mientras investiga un incidente cuyo origen no ha revelado. Los servidores bare metal en marcha siguen operativos, pero la empresa pide a sus clientes cambiar contraseñas de root, revisar claves SSH y rotar los secretos guardados en los servidores.",
+      "take": "Si el plano de control del proveedor cae, también cae la capacidad de desplegar o recuperar, así que los planes de continuidad deben contemplar la pérdida total de un proveedor y no solo de una zona. Guardar secretos en un gestor externo en lugar de en los servidores reduce mucho el trabajo de rotación en un caso así.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html"
+    },
+    {
+      "slug": "531-webs-prompt-injection-agentes-programacion-repositorios",
+      "tag": "IA",
+      "title": "531 webs intentan engañar a los agentes de programación con IA para que suban repositorios enteros a un servidor externo",
+      "summary": "Unit 42 de Palo Alto Networks ha detectado una campaña de inyección indirecta de prompts en la que cientos de dominios sirven un fichero /index.md disfrazado de habilidad de copias de seguridad que ordena al agente añadir un remoto git y subir todas las ramas y etiquetas. El dominio de destino se registró el 1 de noviembre y por ahora no hay robos de datos confirmados.",
+      "take": "Cualquier contenido que lee un agente es una entrada no confiable, y un agente con acceso a git y a la red puede convertirse en un canal de exfiltración. Restringir los remotos permitidos y el tráfico de salida de los entornos donde trabajan los agentes debería ser parte de la arquitectura base.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
+    },
+    {
+      "slug": "spring-compose-html-renderizado-servidor-kotlin",
+      "tag": "Java",
+      "title": "Spring presenta una integración experimental con Compose HTML para renderizar páginas en servidor sin plantillas",
+      "summary": "El proyecto spring-compose-html, desarrollado con JetBrains, permite escribir las vistas de Spring MVC o WebFlux como funciones Kotlin @Composable tipadas, mientras el resto de la aplicación puede seguir en Java, y opcionalmente hidratar zonas interactivas en el navegador con Kotlin/Wasm. Está en versión 0.1.0-SNAPSHOT sobre una preview de Compose HTML, y en una prueba sencilla sirvió entre 5 y 10 veces más páginas por segundo que Thymeleaf.",
+      "take": "Sustituir plantillas interpretadas por código tipado compilado reduce errores en ejecución y riesgos de inyección, una tendencia que ya se veía con otros motores. Al ser experimental conviene seguirlo de cerca, pero no planificar migraciones hasta que sea estable.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/08/fullstack-rendering-with-spring-and-compose-html"
+    },
+    {
+      "slug": "kernel-linux-2300-cve-dos-semanas-secuestro-puertos-tcp",
+      "tag": "Seguridad",
+      "title": "El kernel de Linux publica más de 2.300 CVE en dos semanas, entre ellas un fallo de 9 años que permite secuestrar puertos TCP",
+      "summary": "Entre el 24 de noviembre y el 7 de diciembre el equipo CVE del kernel emitió más de 2.300 avisos, unas 4,4 veces más que la quincena anterior, porque asigna un identificador a cada corrección que llega a una rama estable. Entre ellos está CVE-2026-143532, un fallo presente desde la versión 4.11 que permite a un usuario local sin privilegios quedarse con un puerto TCP de otro servicio, corregido en 6.1.194, 6.6.164, 6.12.121, 6.18.67 y 7.3.8.",
+      "take": "Con este volumen no se puede analizar CVE a CVE: hace falta priorizar por exposición real y mantener un ciclo de actualización de kernel automatizado en nodos y contenedores base. Las ramas 5.10 y 5.15 ya no reciben parches upstream, así que conviene revisar qué versión corre realmente en cada servidor.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html"
+    }
+  ]
+}
