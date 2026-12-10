@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-10",
+  "items": [
+    {
+      "slug": "gvisor-cuatro-fallos-escape-sandbox-root-host",
+      "tag": "Cloud",
+      "title": "Encadenan cuatro fallos de gVisor para escapar del sandbox de contenedores y obtener root en el host",
+      "summary": "Investigadores de Theori demostraron que una imagen de contenedor maliciosa podía conseguir root en el host y acceso de escritura a su disco combinando tres fallos en systrap y uno en DirectFS, ambos activos en la configuración por defecto de gVisor. Afecta a las versiones publicadas entre el 22 de octubre y el 11 de noviembre de 2026; la release-20261130.0 bloquea la cadena y no se conoce explotación activa.",
+      "take": "gVisor es la base del aislamiento de GKE Sandbox y de la primera generación de Cloud Run, así que el caso recuerda que un sandbox reduce el riesgo pero no sustituye a controlar qué imágenes se ejecutan. Si se gestiona gVisor propio, hay que actualizar runsc, el shim de containerd y los sidecars a la vez, porque las versiones fijadas no reciben estos parches.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html"
+    },
+    {
+      "slug": "spring-ai-modelgraphagent-agentes-como-grafo-tipado",
+      "tag": "Java",
+      "title": "Spring AI enseña ModelGraphAgent, un agente cuyo flujo se define como un grafo tipado",
+      "summary": "El equipo de Spring ha detallado ModelGraphAgent, un agente para un único modelo en el que cada llamada al modelo y cada herramienta se ejecutan como nodos de un grafo con tipos comprobados en compilación, con ramas paralelas, subagentes y un límite por defecto de 100 ejecuciones de nodos. Incluye checkpoints para recuperarse de caídas y pausas con intervención humana que pueden durar días, y su API aún está abierta a cambios de camino a Spring AI 3.0.",
+      "take": "Modelar el agente como un grafo explícito lo hace auditable y testeable como cualquier flujo de negocio, algo clave para llevar agentes a entornos regulados. Los checkpoints y las aprobaciones humanas resuelven problemas de durabilidad que hoy se cubren con orquestadores externos, aunque conviene esperar a que la API se estabilice.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent"
+    },
+    {
+      "slug": "glibc-fallo-26-anos-escalada-privilegios-ubuntu-debian",
+      "tag": "Seguridad",
+      "title": "Un fallo de 26 años en glibc permite escalar privilegios en Ubuntu y Debian a través de programas setuid",
+      "summary": "CVE-2026-136270 (CVSS 7.8) se debe a que glibc no elimina la variable OUTPUT_CHARSET al ejecutar programas en modo seguro, como los binarios setuid, y afecta desde la versión 2.2 del año 2000 hasta la 2.44. Ubuntu y Debian ya tienen paquetes corregidos, la solución oficial llega en glibc 2.45 y por ahora no hay exploit público ni ataques conocidos.",
+      "take": "Las imágenes base de contenedores y los runners de CI también llevan glibc, así que el parche no termina en el servidor: hay que reconstruir imágenes y reiniciar procesos. Ejecutar trabajos no confiables en contenedores sin binarios setuid sigue siendo una buena práctica de endurecimiento.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html"
+    },
+    {
+      "slug": "microsoft-parchea-record-1329-fallos-diciembre-2026",
+      "tag": "Seguridad",
+      "title": "Microsoft corrige la cifra récord de 1.329 vulnerabilidades en un mes, entre ellas un fallo crítico en ASP.NET",
+      "summary": "El boletín de diciembre incluye dos fallos ya explotados, en Azure API Management y Exchange Server, y NemesIIS (CVSS 9.8), que permite ejecutar código sin autenticarse en aplicaciones ASP.NET clásicas sobre IIS con una sola petición HTTP. Los analistas atribuyen el volumen al descubrimiento de fallos asistido por IA: en 2026 Microsoft ya suma cerca de 6.500 CVE, frente a 1.130 en todo 2025.",
+      "take": "Con este ritmo de parches, la gestión de vulnerabilidades tiene que estar automatizada y priorizada por exposición, o los equipos quedarán desbordados. NemesIIS solo afecta a .NET Framework, otro argumento para retirar las aplicaciones heredadas expuestas a internet o protegerlas tras un WAF mientras se migran.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html"
+    },
+    {
+      "slug": "anthropic-prohibe-claude-nuevos-ataques-criptografia",
+      "tag": "IA",
+      "title": "Anthropic prohíbe usar Claude para desarrollar nuevos ataques contra la criptografía de uso común",
+      "summary": "La nueva política de uso veta investigar métodos para romper algoritmos criptográficos estándar o poscuánticos, pero permite añadir cifrado a aplicaciones, buscar fallos en implementaciones concretas o corregir suites de cifrado obsoletas. El cambio llega después de que modelos de Anthropic y OpenAI encontraran por separado debilidades en criptografía usada en internet, cuyos detalles no se han hecho públicos.",
+      "take": "Que los proveedores de modelos empiecen a limitar capacidades concretas confirma que la criptografía actual ya no puede darse por intocable. Para un arquitecto, el mensaje práctico es diseñar con agilidad criptográfica e inventariar dónde se usan curvas como P-256 antes de los cambios de confianza que Chrome y Edge aplicarán en 2027.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html"
+    }
+  ]
+}
