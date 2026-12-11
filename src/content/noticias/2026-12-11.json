@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-11",
+  "items": [
+    {
+      "slug": "spring-cloud-vault-certificados-gestionados-ssl-bundles",
+      "tag": "Java",
+      "title": "Spring Cloud Vault emite y rota certificados TLS de corta duración y los expone como SSL bundles de Spring Boot",
+      "summary": "Spring ha explicado cómo Spring Cloud Vault pide certificados al motor PKI de Vault y los renueva automáticamente antes de que caduquen, con un margen configurable. Los registra como SSL bundles de Spring Boot, de modo que el servidor, los clientes HTTP y el TLS mutuo con Spring Security los usan solo con configuración.",
+      "take": "Pasar a certificados de vida corta rotados por la propia aplicación elimina los keystores manuales y las caducidades olvidadas, una causa clásica de caídas en producción. Es una pieza práctica para llevar mTLS entre microservicios sin depender de una service mesh.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/10/vault-managed-certificates"
+    },
+    {
+      "slug": "telemetria-zero-trust-envenenamiento-observabilidad",
+      "tag": "Cloud",
+      "title": "La CNCF alerta del envenenamiento de la telemetría que alimenta a operadores y agentes de IA",
+      "summary": "Un artículo basado en una charla de KubeCon Norteamérica describe cómo métricas, logs y trazas manipulados pueden hacer que el tail sampling descarte trazas clave, propagarse por la federación de Prometheus o filtrar credenciales a través de consultas. Propone autenticar las fuentes con mTLS gestionado por cert-manager, NetworkPolicies con denegación por defecto verificadas con Hubble y detección de comportamientos sospechosos con Falco.",
+      "take": "Cuando la observabilidad empieza a decidir sola, por ejemplo con agentes que remedian incidencias, la telemetría pasa a ser una entrada no confiable más. Conviene definir fronteras de confianza en el pipeline de OpenTelemetry igual que se hace con cualquier API.",
+      "source": "CNCF Blog",
+      "url": "https://www.cncf.io/blog/2026/12/09/zero-trust-telemetry-stopping-ai-powered-poisoning-attacks-on-observability-pipelines/"
+    },
+    {
+      "slug": "orjson-cinco-fallos-sin-parche",
+      "tag": "Seguridad",
+      "title": "La librería Python orjson, con 238 millones de descargas al mes, tiene cinco fallos sin parche",
+      "summary": "Trail of Bits y OpenAI han encontrado desbordamientos de memoria, un uso tras liberación y un fallo de parseo que permite que un JWT firmado se lea como el token de otro usuario, presentes hasta la versión actual 3.13.0. El mantenedor no ha publicado correcciones, así que la recomendación es pasar a json de la librería estándar, pydantic_core o el fork temporal meteorjson.",
+      "take": "Es un recordatorio de que una dependencia transitiva crítica puede quedarse sin mantenimiento real: unos 17.000 paquetes dependen de ella indirectamente. Hay que revisar el SBOM y no procesar datos no confiables ni tokens con librerías que no tengan un proceso de seguridad activo.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html"
+    },
+    {
+      "slug": "linux-tcp-ip-dos-fallos-root-sin-namespaces",
+      "tag": "Seguridad",
+      "title": "Dos fallos en la pila TCP/IP de Linux permiten a un usuario sin privilegios convertirse en root",
+      "summary": "CVE-2026-143204 y CVE-2026-143466 (CVSS 7.8) son usos tras liberación en el manejo de sockets que permiten escalar a root localmente sin necesidad de user namespaces, con código de origen que se remonta al kernel 2.6.12. Ya hay exploit público para Ubuntu 26.04 y parches en las ramas principales y en Debian, mientras que Ubuntu aún no los había publicado.",
+      "take": "Restringir los user namespaces, una mitigación habitual en nodos de Kubernetes, no sirve aquí, y el investigador asegura que también permite escapar de contenedores. Toca actualizar el kernel de nodos y runners y verificar tras el reinicio la versión que realmente corre.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html"
+    },
+    {
+      "slug": "opencode-agente-ia-convertido-en-herramienta-de-ataque",
+      "tag": "IA",
+      "title": "Una campaña con CAPTCHAs falsos usa el agente de programación OpenCode para robar datos del navegador",
+      "summary": "Microsoft ha detectado una campaña que engaña a usuarios de criptomonedas para que peguen un comando de PowerShell, instala una extensión maliciosa y descarga OpenCode para ejecutar prompts del atacante. Esos prompts recopilan información del sistema y las cookies de Chrome y Edge, y una tarea programada los repite cada hora.",
+      "take": "Los agentes de IA con acceso a shell y ficheros son ya una herramienta de ataque legítima a ojos del antivirus. En entornos corporativos conviene tratarlos como software con privilegios: lista de herramientas aprobadas, control de instalación y monitorización de lo que ejecutan.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html"
+    }
+  ]
+}
