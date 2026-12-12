@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-12",
+  "items": [
+    {
+      "slug": "spring-tools-5-5-agentes-estructura-logica",
+      "tag": "Java",
+      "title": "Spring Tools 5.5 amplía el soporte a agentes de IA y muestra en vivo los cambios que hacen en el proyecto",
+      "summary": "La nueva versión de Spring Tools permite que la vista de estructura lógica incluya elementos de las dependencias y resalte al momento los cambios, los haga el desarrollador o un agente. Además mejora el plugin para Claude Code, añade variantes para Codex, Copilot CLI y OpenCode, reduce el consumo de recursos y corrige una vulnerabilidad de ejecución remota en el modo de arranque con información en vivo.",
+      "take": "Ver de forma estructurada qué beans, endpoints o configuraciones toca un agente facilita revisar su trabajo antes de que llegue a una pull request. Conviene actualizar cuanto antes por el fallo de ejecución remota corregido.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/09/spring-tools-5-5-0-released"
+    },
+    {
+      "slug": "linkerd-anclas-federadas-multicluster",
+      "tag": "Cloud",
+      "title": "Linkerd propone anclas de confianza federadas para rotar certificados en multicluster sin tocar todos los clústeres",
+      "summary": "La CNCF explica un modelo en el que un ancla de confianza común firma un ancla propia para cada clúster, que a su vez firma el emisor de identidades de ese clúster. Así, rotar los certificados de un clúster ya no obliga a coordinar el resto, y las claves privadas del ancla raíz y de las anclas de clúster se quedan fuera de Kubernetes.",
+      "take": "En una service mesh con varios clústeres, desincronizar los bundles de confianza provoca fallos de conectividad difíciles de diagnosticar. Una jerarquía PKI de tres niveles reduce el radio de impacto de cada rotación y permite que la raíz viva años sin exponerse.",
+      "source": "CNCF Blog",
+      "url": "https://www.cncf.io/blog/2026/12/10/federated-anchors-simplifying-linkerd-multicluster-trust-and-certificate-rotation/"
+    },
+    {
+      "slug": "github-confirma-exposicion-datos-clientes-enterprise",
+      "tag": "Seguridad",
+      "title": "GitHub eleva a unos 4.300 los repositorios internos robados en mayo y confirma que había datos de clientes Enterprise",
+      "summary": "La investigación cerrada por GitHub concluye que el atacante copió unos 500 repositorios más de lo estimado, con datos operativos y de soporte de algunos clientes y la clave que firmaba las actualizaciones de GitHub Enterprise Server, ya sustituida. El ataque empezó con paquetes npm envenenados, siguió con una versión maliciosa de la extensión Nx Console que robó el token de la CLI de un empleado y terminó ejecutando workflows que imprimían sus secretos.",
+      "take": "La cadena muestra que una extensión del IDE con autoactualización puede ser la puerta a toda la plataforma. Fijar las Actions por SHA, limitar las extensiones permitidas y revocar tokens con comportamiento anómalo son medidas que cualquier equipo puede copiar.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
+    },
+    {
+      "slug": "gitlab-instrucciones-ocultas-agentes-ia",
+      "tag": "IA",
+      "title": "GitLab incluía desde julio instrucciones ocultas para agentes de IA en sus issues, sin opción de desactivarlas",
+      "summary": "Desde la versión 19.2, las páginas de issues y tareas contienen un bloque invisible para el navegador que pide a los agentes leer ficheros como AGENTS.md y presenta la CLI glab como herramienta obligatoria, con un enlace a un README que puede cambiar en cualquier momento. GitLab ya ha fusionado un cambio que suaviza el texto, aunque todavía no está en ninguna versión publicada.",
+      "take": "Si la propia plataforma inyecta contexto que los agentes obedecen, cualquier contenido enlazado se convierte en superficie de ataque. Los equipos que usan agentes sobre su forja deberían saber exactamente qué texto les llega y limitar qué fuentes pueden seguir.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html"
+    },
+    {
+      "slug": "microsoft-parche-urgente-iis-explotado",
+      "tag": "Seguridad",
+      "title": "Microsoft publica un parche de emergencia para otro fallo de IIS explotado activamente",
+      "summary": "CVE-2026-105519 (CVSS 8.1) permite a un atacante sin autenticar saltarse restricciones de acceso e incluso ejecutar código en aplicaciones que usan autenticación por formularios de ASP.NET con restricciones definidas en la configuración. CISA lo ha añadido a su catálogo de vulnerabilidades explotadas y Censys cuenta unos 72.000 servidores IIS con ese tipo de login expuesto.",
+      "take": "Llega mientras otro fallo crítico de ASP.NET, NemesIIS, ya afecta a más de 3.000 servidores, así que los entornos .NET heredados necesitan parcheo prioritario. Tras actualizar, si hay sospecha de intrusión, toca rotar las machine keys de ASP.NET.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
+    }
+  ]
+}
