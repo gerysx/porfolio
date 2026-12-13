@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-13",
+  "items": [
+    {
+      "slug": "hashicorp-confirma-brecha-hcp-terraform",
+      "tag": "Seguridad",
+      "title": "HashiCorp confirma que la intrusión en HCP Terraform afectó a clientes y mantiene el servicio apagado",
+      "summary": "HashiCorp ha actualizado su boletín para reconocer que un pequeño grupo de clientes de HCP Terraform se vio afectado por un acceso no autorizado, y el servicio sigue caído desde el miércoles sin fecha de vuelta. Las versiones autogestionadas de Terraform, Vault, Consul o Nomad no están afectadas, pero el boletín no aclara si se accedió a ficheros de estado, variables o tokens.",
+      "take": "Un backend remoto de Terraform concentra credenciales de proveedores cloud y el estado completo de la infraestructura, así que conviene revisar qué secretos viven en variables y en el state y rotarlos. También es buen momento para fijar proveedores con el lock file y pausar actualizaciones automáticas.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
+    },
+    {
+      "slug": "vite-fallo-critico-explotado-havoc",
+      "tag": "Seguridad",
+      "title": "Atacantes explotan un fallo crítico de Vite en servidores de desarrollo expuestos para robar credenciales cloud",
+      "summary": "CVE-2026-140097 (CVSS 9.1) permite leer ficheros y ejecutar código en servidores de desarrollo de Vite abiertos a la red, y se explota desde el 1 de diciembre con escaneos masivos desde más de 700 IP. Los primeros ataques buscaban variables de entorno con credenciales de IA, cloud, Kubernetes y GitHub, y después desplegaban el implante Havoc con un C2 disfrazado de tráfico de la API de Kubernetes.",
+      "take": "Un servidor de desarrollo con --host en una máquina con credenciales reales es una puerta directa al entorno cloud. Hay que actualizar a las versiones corregidas y tratar los entornos de desarrollo y CI con el mismo cuidado que producción en cuanto a secretos.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+    },
+    {
+      "slug": "opentelemetry-trazar-flujos-agentes-ia",
+      "tag": "IA",
+      "title": "La CNCF propone un modelo de trazas con OpenTelemetry para ver dónde repiten trabajo los agentes de IA",
+      "summary": "La guía organiza cada ejecución en un span raíz con un span por etapa (planificar, ejecutar, revisar) y spans hijos para cada herramienta, creando spans nuevos en cada reintento y anotando el número de intento y el veredicto de la revisión. El ejemplo envía las trazas por OTLP a un Collector y a Jaeger, y recomienda dejar fuera de los atributos los prompts, el código generado y los mensajes de error.",
+      "take": "Un agente que acaba en «completado» tras tres vueltas de revisión cuesta tiempo y tokens que solo se ven con trazas por etapa. Es el mismo diseño de observabilidad que en microservicios: vocabulario controlado, baja cardinalidad y cuidado con los datos sensibles.",
+      "source": "CNCF Blog",
+      "url": "https://www.cncf.io/blog/2026/12/11/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry/"
+    },
+    {
+      "slug": "kwok-nodos-simulados-kubernetes-usos",
+      "tag": "Cloud",
+      "title": "KWOK se consolida para probar Kubernetes a gran escala con nodos simulados",
+      "summary": "La CNCF recopila cómo Apple, NVIDIA, Adobe, AWS, Microsoft o Tencent usan KWOK, que simula nodos y pods sin kubelet: Apple llegó a 5.000 nodos y 50.000 pods en un portátil con menos de 100 MB para el controlador. Adobe reproduce instantáneas de clústeres de producción en CI para probar cambios de scheduling, autoescalado y admisión.",
+      "take": "Permite validar políticas de admisión, el autoscaler o el scheduler contra volúmenes reales sin pagar la infraestructura. Eso sí, no hay runtime de contenedores, así que sirve para comparar antes y después, no para planificar capacidad.",
+      "source": "CNCF Blog",
+      "url": "https://www.cncf.io/blog/2026/12/10/more-than-fake-nodes-who-uses-kwok-and-how/"
+    },
+    {
+      "slug": "valonia-rechaza-centro-datos-google-ecaussinnes",
+      "tag": "Industria",
+      "title": "Valonia rechaza por segunda vez en dos semanas un centro de datos de Google",
+      "summary": "La región belga ha denegado el permiso para el centro de Écaussinnes, que pasó de tres edificios y 60 MW a un único edificio de unos 160 MW durante la tramitación. Las autoridades lo ven fragmentado, critican que se impermeabilice más del 60% de la parcela y recuerdan que los proyectos de más de 25 MW exigen un acuerdo específico con la región.",
+      "take": "La energía y el suelo se están convirtiendo en el cuello de botella de la nube en Europa, lo que puede afectar a la disponibilidad de regiones y a los planes de residencia de datos. Conviene no dar por hecha la capacidad futura de una región concreta.",
+      "source": "Xataka",
+      "url": "https://www.xataka.com/empresas-y-economia/belgica-dice-no-a-google-segunda-vez-dos-semanas-centro-datos-que-paso-60-a-160-mw"
+    }
+  ]
+}
