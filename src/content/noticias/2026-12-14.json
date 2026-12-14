@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-14",
+  "items": [
+    {
+      "slug": "linkedin-kubernetes-500000-servidores-bare-metal",
+      "tag": "Cloud",
+      "title": "LinkedIn ejecuta Kubernetes autogestionado sobre más de 500.000 servidores bare metal",
+      "summary": "LinkedIn ha sustituido su runtime y planificador propios por una plataforma Kubernetes con unos cinco millones de pods, más de 110.000 despliegues semanales y clústeres de unos 6.000 nodos, por encima de la guía oficial de 5.000. Cada centro de datos se divide en 20 zonas de mantenimiento, de modo que un cambio fallido se detiene tras afectar a un 5% de la capacidad, y la flota se parchea sin intervención humana en menos de 30 días.",
+      "take": "El valor no está en Kubernetes en sí sino en las capas propias encima: un protocolo de drenado que pregunta a cada plataforma antes de tocar un nodo y recursos como LiDeployment que esconden el clúster a los equipos. Es el patrón de plataforma interna que conviene copiar a cualquier escala.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/linkedin-kubernetes-bare-metal/"
+    },
+    {
+      "slug": "canva-backpressure-adaptativo-workers-colas",
+      "tag": "Cloud",
+      "title": "Canva añade backpressure adaptativo a sus workers de colas para no hundir dependencias caídas",
+      "summary": "La librería de colas compartida de Canva calcula un factor de retroceso entre 0 y 1 según la tasa de fallos y reduce la concurrencia del worker cuando supera un umbral, sin coordinador externo ni llamadas de red adicionales. En una caída de 32,5 horas de una dependencia procesó 63,3 millones de mensajes y solo 22 acabaron en la cola de mensajes fallidos.",
+      "take": "Los reintentos con backoff protegen cada mensaje, pero no evitan que cientos de consumidores sigan golpeando a un servicio degradado. Limitar la concurrencia en el propio consumidor es una pieza sencilla que encaja en cualquier arquitectura dirigida por eventos.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/canva-worker-backpressure/"
+    },
+    {
+      "slug": "anthropic-simplificar-harnesses-agentes",
+      "tag": "IA",
+      "title": "Anthropic recomienda quitar estructura a los harnesses de agentes porque los modelos nuevos ya no la necesitan",
+      "summary": "La guía de Anthropic mide en un banco de pruebas de soporte que un revisor de cada llamada a herramienta subía el coste por ticket un 89% sin mejorar la precisión, y que palabras como «IMPORTANT» lo encarecían un 11%. Para sus últimos modelos, Claude Code eliminó más del 80% de su prompt de sistema sin pérdida medible en las evaluaciones.",
+      "take": "Los agentes se están diseñando con controles heredados de modelos peores que solo añaden coste y latencia. Igual que con cualquier componente, cada paso de verificación debe justificarse con métricas de evaluación y coste, no por precaución.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/"
+    },
+    {
+      "slug": "nemesiis-artex-claves-aspnet",
+      "tag": "Seguridad",
+      "title": "Atacantes usan el framework de IA ARTEX tras explotar NemesIIS para robar claves de ASP.NET y secretos",
+      "summary": "CVE-2026-142748 permite ejecutar código con una sola petición en ASP.NET clásico sobre .NET Framework y Huntress contabiliza más de 3.300 servidores comprometidos en unas 3.000 organizaciones. Microsoft describe cómo ARTEX buscaba machineKey, tokens de HashiCorp Vault y cadenas de conexión, y advierte de que parchear no expulsa a quien ya robó las claves.",
+      "take": "Si las claves y credenciales viven en ficheros de configuración del servidor, un solo fallo las expone todas; hay que parchear, reiniciar, rotar machineKey y secretos y planificar la salida de Windows Server 2012, que no tiene actualización.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+    },
+    {
+      "slug": "citrix-seis-fallos-criticos-netscaler",
+      "tag": "Seguridad",
+      "title": "Citrix corrige seis fallos críticos en NetScaler encontrados con revisión de código asistida por IA",
+      "summary": "Las actualizaciones cubren NetScaler ADC, Gateway, SVM y Console, con puntuaciones CVSS de 9,3 a 9,4, desbordamientos de memoria que pueden acabar en ejecución remota de código y un salto de autenticación en la IP de gestión de SVM. Citrix dice no tener constancia de explotación y que los encontró ampliando su revisión de código con análisis asistido por IA.",
+      "take": "NetScaler suele ser la puerta de entrada y el balanceador de muchos entornos on premise, y sus fallos se han explotado rápido en el pasado. Conviene actualizar ya y verificar que las interfaces de gestión no son accesibles desde redes no confiables.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html"
+    }
+  ]
+}
