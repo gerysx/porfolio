@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    {
+      "slug": "azure-storage-caida-varias-regiones-cambio-configuracion",
+      "tag": "Cloud",
+      "title": "Un cambio de configuración tumba Azure Storage en varias regiones y arrastra a una docena de servicios",
+      "summary": "El 13 de diciembre una caída de Azure Storage en múltiples regiones afectó en cadena a servicios como Virtual Machines, SQL Database, Cosmos DB y Key Vault durante unas tres horas. Microsoft la atribuye a un cambio reciente de software o configuración y descarta un ciberataque o riesgo para los datos.",
+      "take": "El almacenamiento es la dependencia de la que cuelga casi todo lo demás, así que un fallo ahí se propaga a bases de datos y gestión de secretos. Conviene revisar qué ocurre con nuestras aplicaciones cuando Key Vault o el almacenamiento de una región dejan de responder, y no dar por hecho que el proveedor despliega cambios de forma progresiva.",
+      "source": "Xataka",
+      "url": "https://www.xataka.com/seguridad/nube-microsoft-vuelve-a-caerse"
+    },
+    {
+      "slug": "buoyant-kinference-plano-control-inferencia-kubernetes",
+      "tag": "IA",
+      "title": "Buoyant lanza Kinference, un plano de control para enrutar inferencia de LLM en Kubernetes con políticas declarativas",
+      "summary": "Los creadores de Linkerd publican Kinference, de código abierto y sobre vLLM, que ofrece un único endpoint compatible con OpenAI y Anthropic y reparte las peticiones entre GPUs propias y proveedores externos teniendo en cuenta la caché KV de cada worker. En sus propias pruebas el tiempo hasta el primer token baja hasta un 95% frente al balanceo aleatorio de kube-proxy, aunque el proyecto sigue en alfa.",
+      "take": "Servir modelos propios exige un balanceo distinto al de un microservicio sin estado, porque reutilizar la caché de prefijos cambia por completo la latencia. Definir el enrutado como recursos YAML versionados en git encaja con GitOps, pero aún no es para producción.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/kinference-kubernetes/"
+    },
+    {
+      "slug": "zotero-mcp-server-version-maliciosa-pypi",
+      "tag": "Seguridad",
+      "title": "Secuestran una versión del servidor MCP de Zotero para distribuir malware en Windows y macOS",
+      "summary": "Con credenciales robadas del mantenedor, los atacantes publicaron la versión 0.18.1 de zotero-mcp-server, con más de 10.000 descargas semanales en PyPI, a través del propio flujo de releases de GitHub. El código malicioso solo se activa al ejecutar comandos de la herramienta y no durante los tests, y también quedó dentro de las imágenes Docker publicadas; la versión segura es la 0.18.0.",
+      "take": "Los servidores MCP se instalan en el equipo del desarrollador con acceso a sus secretos, así que son una cadena de suministro más que hay que controlar. Fijar versiones, revisar actualizaciones y aislar dónde corren los agentes es ya tan necesario como con cualquier otra dependencia.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
+    },
+    {
+      "slug": "microsoft-365-fallo-suplantar-marcas-spf-dmarc",
+      "tag": "Seguridad",
+      "title": "Un fallo en Microsoft 365 permitía enviar correos que suplantaban a más de 100 marcas y pasaban SPF y DMARC",
+      "summary": "Investigadores de Guardio descubrieron que un tenant gratuito con un conector de entrada «on-premises» podía engañar al filtrado de Exchange Online para que diera por válido el SPF de dominios ajenos, y el correo salía firmado desde la infraestructura de Microsoft. Una campaña bautizada SoftSeal lo explotó desde octubre suplantando a GitHub, Cisco o UBS, y Microsoft publicó la corrección el 6 de diciembre.",
+      "take": "Es un ejemplo de cómo un mecanismo pensado para entornos híbridos rompe la cadena de confianza cuando se asume que todo lo que viene de un proveedor es legítimo. SPF y DMARC verdes no bastan: las alertas y aprobaciones que llegan por correo deben validarse por otro canal.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+    },
+    {
+      "slug": "operacion-policial-akira-ransomware-300-servidores",
+      "tag": "Seguridad",
+      "title": "Una operación internacional desmantela la infraestructura del ransomware Akira e incauta más de 300 servidores",
+      "summary": "La operación, coordinada con Europol y Eurojust el 9 de diciembre con la participación de doce países, se saldó con más de 300 servidores y dominios intervenidos, 3 millones de euros incautados y un detenido en Rumanía ligado a un proveedor de hosting «a prueba de balas». Akira suma unas 12.000 víctimas desde 2023 y unos 355 millones de euros extorsionados.",
+      "take": "Tumbar la infraestructura frena al grupo, pero no a los afiliados que ya tienen accesos dentro de las empresas. Copias de seguridad inmutables, segmentación de red y planes de recuperación probados siguen siendo la defensa real frente al ransomware.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html"
+    }
+  ]
+}
