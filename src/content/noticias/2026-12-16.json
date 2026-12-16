@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-16",
+  "items": [
+    {
+      "slug": "bex-ataque-cadena-suministro-secretos-logs-github-actions",
+      "tag": "Seguridad",
+      "title": "Un ataque a la plataforma Bex vuelca secretos de producción en los logs públicos de GitHub Actions",
+      "summary": "Según Socket y StepSecurity, un atacante subió commits directamente a main con la identidad del mantenedor de Bex, una plataforma de despliegue autoalojada, y modificó los scripts de CI para enviar fuera el kubeconfig de producción e imprimir los Secrets de Kubernetes en los logs de compilación. Los valores salieron codificados para esquivar el enmascarado de GitHub, y el redactor de logs del propio proyecto fue parcheado para dejarlos pasar.",
+      "take": "El entorno protegido no sirvió de nada porque el código malicioso corría en flujos de confianza sobre main: sin revisión obligatoria ni firma de commits, la rama principal es la puerta de entrada. Además, los logs de CI son un canal de salida de datos y deben tratarse como tal en el modelo de amenazas.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html"
+    },
+    {
+      "slug": "gusano-nemesiis-aspnet-iis-propagacion-automatica",
+      "tag": "Seguridad",
+      "title": "Un gusano que se propaga solo explota el fallo crítico NemesIIS de ASP.NET para infectar servidores IIS",
+      "summary": "ESET ha analizado «NemesIIS Autohunt», un gusano que escanea bloques de IP por países, explota la vulnerabilidad CVE-2026-142748 (CVSS 9,8) de ASP.NET Framework e instala un descargador de malware, mientras Huntress cuenta ya al menos 3.395 servidores afectados en unas 3.000 organizaciones. Los atacantes además leen la MachineKey de ASP.NET, lo que permite seguir ejecutando código mediante web shells aunque el servidor ya esté parcheado.",
+      "take": "Parchear no basta cuando el atacante ya se ha llevado las claves criptográficas de la aplicación: hay que rotar MachineKey y credenciales y buscar web shells. Es otro argumento para no exponer directamente servidores de aplicaciones heredados y tenerlos detrás de una capa de entrada controlada.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+    },
+    {
+      "slug": "migrar-ingress-nginx-gateway-api-nginx-gateway-fabric",
+      "tag": "Cloud",
+      "title": "Qué se mantiene y qué cambia al pasar de Ingress-NGINX a Gateway API con NGINX Gateway Fabric",
+      "summary": "Con Ingress-NGINX retirado desde marzo de 2026, la CNCF publica una guía sobre NGINX Gateway Fabric, una implementación de Gateway API que conserva NGINX como plano de datos y mantiene división de tráfico, reescrituras, gRPC, TLS, trazas OpenTelemetry y métricas de Prometheus. Las anotaciones no se traducen una a una: pasan a campos, filtros y políticas tipadas, y los cambios de endpoints provocan recargas de configuración.",
+      "take": "La migración a Gateway API no es solo cambiar YAML: separa lo que gestiona la plataforma (el Gateway) de lo que gestiona cada equipo (las rutas), y eso hay que reflejarlo en la gobernanza. Conviene probar el impacto de las recargas en conexiones largas antes de mover tráfico de producción.",
+      "source": "CNCF",
+      "url": "https://www.cncf.io/blog/2026/12/14/what-carries-over-from-nginx-to-gateway-api-and-what-comes-next/"
+    },
+    {
+      "slug": "java-roundup-spring-ai-agent-hibernate-8-cr3-payara",
+      "tag": "Java",
+      "title": "Spring AI Agent experimental, Hibernate ORM 8.0 CR3 y Payara 7.7 en la semana del ecosistema Java",
+      "summary": "El resumen semanal de InfoQ recoge Spring AI Agent, una utilidad experimental sobre Spring AI 2.1 para definir grafos de agentes tipados con interoperabilidad A2A, y la tercera release candidate de Hibernate ORM 8.0, que añade MERGE para entidades con inserciones y actualizaciones dinámicas. Payara 7.7 corrige un path traversal en su visor de logs REST y una fuga de streams HTTP/2, y ADK para Kotlin llega a la 2.0 con flujos en grafo y puntos de aprobación humana.",
+      "take": "Los agentes empiezan a modelarse como grafos deterministas con reintentos acotados y aprobaciones, un patrón más cercano a un orquestador de procesos que a un chat. Para quien migra a Hibernate 8, la CR3 es buen momento para probar el código de persistencia antes de la versión final.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/java-news-roundup-dec07-2026/"
+    },
+    {
+      "slug": "centros-datos-ia-falta-electricistas-eeuu",
+      "tag": "Industria",
+      "title": "Los centros de datos para IA amenazan con dejar a EE. UU. sin electricistas para construir viviendas",
+      "summary": "Según datos de SemiAnalysis recogidos por Xataka, la capacidad de centros de datos en EE. UU. pasaría de 39 GW a finales de 2025 a 269 GW planificados para 2030, con un pico en diciembre de 2028 que requeriría unos 510.000 profesionales cualificados, 160.000 de ellos electricistas. Eso supondría el 61% de los electricistas aptos para este trabajo, con sueldos muy por encima de la media del sector.",
+      "take": "La capacidad de cómputo no depende solo de chips, sino de energía y mano de obra, y esos cuellos de botella acabarán reflejándose en precios y plazos de la nube. Al planificar cargas de IA a varios años vista, conviene no dar por hecho que habrá capacidad abundante y barata.",
+      "source": "Xataka",
+      "url": "https://www.xataka.com/empresas-y-economia/ia-ha-encontrado-nuevo-problema-eeuu-necesitan-centros-datos-que-no-quedaran-obreros-para-construir-casas"
+    }
+  ]
+}
