@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-17",
+  "items": [
+    {
+      "slug": "cuentas-github-ingenieros-redis-secuestradas-clave-firma",
+      "tag": "Seguridad",
+      "title": "Secuestran las cuentas de GitHub de dos ingenieros de Redis para ir a por la clave que firma sus paquetes Linux",
+      "summary": "Un atacante usó las cuentas de dos ingenieros de Redis para subir en unos 15 minutos 27 commits a nueve repositorios, con flujos de GitHub Actions que volcaban secretos en logs públicos codificados en hexadecimal; dos de ellos buscaban la clave que firma el repositorio APT de Redis. El origen fue un job de firma de memtier_benchmark en un entorno sin restricción de ramas ni aprobación, y aunque no se ha encontrado ninguna versión manipulada, las firmas de seguridad recomiendan fijar versiones anteriores al 14 de diciembre y dar por comprometidos los secretos expuestos.",
+      "take": "Es el tercer incidente de este mes con el mismo patrón: un flujo de CI con acceso a secretos que cualquiera con escritura puede disparar. Los entornos con claves de firma deben exigir ramas protegidas y aprobación, y en consumo conviene fijar imágenes por digest y paquetes por checksum en lugar de seguir la última versión.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
+    },
+    {
+      "slug": "dirty-wrap-ktls-linux-escalada-root",
+      "tag": "Seguridad",
+      "title": "Dirty Wrap: un fallo en kTLS permite a cualquier usuario local ser root en las principales distribuciones Linux",
+      "summary": "La vulnerabilidad CVE-2026-145930, en el código de TLS del kernel presente desde 2018, permite a un usuario sin privilegios sobrescribir en memoria la caché de páginas de un fichero que solo puede leer, por ejemplo /bin/su, y obtener una shell de root; el investigador lo logró en configuraciones por defecto de Ubuntu, Debian, RHEL y Fedora, y también escapó de un contenedor Docker al host. Hay versiones estables del kernel corregidas desde el 14 de diciembre, pero varias distribuciones aún no tienen paquetes y la mitigación provisional es descargar y bloquear los módulos tls y bonding.",
+      "take": "Al no tocar el disco, el cambio escapa a los controles de integridad habituales, y en nodos de Kubernetes compartidos convierte cualquier ejecución de código en un contenedor en un riesgo para todo el host. Toca revisar qué nodos cargan kTLS y priorizar su parcheo o aislar las cargas menos confiables.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+    },
+    {
+      "slug": "netflix-ja-entorno-terminal-modulos-java",
+      "tag": "Java",
+      "title": "Netflix publica en preview ja, un entorno de desarrollo de terminal para proyectos Java con módulos, Maven y Gradle",
+      "summary": "ja es un proyecto de código abierto bajo licencia Apache 2.0 que requiere JDK 25 o superior y combina cuatro herramientas independientes para resolver y compilar módulos, formatear código, buscar símbolos sin indexar y servir la documentación de las APIs. En proyectos modulares usa module-info.java como descripción completa del proyecto y guarda un hash de cada dependencia resuelta para rechazar artefactos alterados.",
+      "take": "Netflix lo justifica porque los agentes de programación necesitan herramientas de línea de comandos que encuentren dependencias, fuentes y documentación sin un IDE. Fijar dependencias por hash desde el propio build es además una defensa sencilla frente a la cadena de suministro, aunque el ecosistema aún va lento con los módulos explícitos.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/netflix-ja-java-module-toolchain/"
+    },
+    {
+      "slug": "plataforma-debe-registrar-lo-que-hacen-sus-agentes",
+      "tag": "IA",
+      "title": "La CNCF defiende que sea la plataforma, y no el agente de IA, quien deje constancia de lo que hace cada agente",
+      "summary": "Un artículo en el blog de la CNCF propone que cada capa que limita la autonomía de un agente genere su propia evidencia, ligada a una identidad verificada criptográficamente con SPIFFE/SPIRE, a la versión de la política vigente y a la transacción de negocio, correlacionada con trazas de OpenTelemetry. Su ejemplo de una aseguradora muestra cómo la pasarela rechaza un pago de 80.000 euros por encima del límite fijado, responda lo que responda el modelo.",
+      "take": "Para auditorías y regulación no basta con el relato que el agente da de sí mismo: las decisiones deben poder reconstruirse desde la infraestructura. Es el mismo principio que ya aplicamos a los microservicios, con identidad de workload, políticas versionadas y trazas extremo a extremo.",
+      "source": "CNCF",
+      "url": "https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/"
+    },
+    {
+      "slug": "aws-ops-agent-finops-costes-organizacion",
+      "tag": "Cloud",
+      "title": "AWS amplía su agente de FinOps para analizar los costes de toda una organización y responder preguntas en lenguaje natural",
+      "summary": "AWS Ops Agent for FinOps, todavía en preview, puede analizar con acceso de solo lectura los costes de todas las cuentas de AWS Organizations sobre un conjunto de datos gestionado con 13 meses de datos por hora y por recurso. Añade recomendaciones y análisis de compra de Savings Plans, y los equipos pueden hacerle preguntas de coste desde el chat de AWS Ops Agent con los permisos del espacio de FinOps.",
+      "take": "Poder preguntar cuánto cuesta un servicio por recurso, etiqueta o identidad IAM acerca el coste a las decisiones de arquitectura, pero solo funciona si el etiquetado es coherente. Conviene darle acceso desde una cuenta de administración delegada y no desde la cuenta de gestión, como recomienda la propia AWS.",
+      "source": "AWS News Blog",
+      "url": "https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent/"
+    }
+  ]
+}
