@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-18",
+  "items": [
+    {
+      "slug": "spring-cabeceras-forwarded-un-solo-estandar",
+      "tag": "Java",
+      "title": "Spring obliga a elegir entre X-Forwarded-* y Forwarded para cerrar la puerta a cabeceras suplantadas",
+      "summary": "Spring Framework 7.1 (con backport a 7.0.9 y a las versiones enterprise 6.2.20 y 6.1.29) añade a ForwardedHeaderFilter y ForwardedHeaderTransformer un constructor que procesa solo uno de los dos estándares, desactiva por defecto X-Forwarded-Prefix y depreca el comportamiento anterior, que aceptaba ambos. Spring Boot 4.2 lo expone con las propiedades server.request.header.forwarded.*, que sustituyen a server.forward-headers-strategy.",
+      "take": "La mayoría de proxies y CDN solo limpian X-Forwarded-*, así que un cliente podía colar su propia cabecera Forwarded y falsear esquema, host o puerto. Conviene fijar el estándar que envía realmente tu proxy y, mientras no actualices, configurar el borde para que elimine ambas cabeceras de las peticiones externas.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults"
+    },
+    {
+      "slug": "nodejs-26-fallo-critico-json-parse",
+      "tag": "Seguridad",
+      "title": "Un fallo crítico en V8 permite tumbar aplicaciones Node.js 26 con un JSON malformado",
+      "summary": "La vulnerabilidad CVE-2026-143945, con CVSS 9.8, es un use-after-free en V8 que afecta a todas las versiones de Node.js 26 anteriores a la 26.15.1 y a las alfas de Node.js 27; Node.js 22 y 24 no están afectados. Un atacante sin autenticar puede tirar la aplicación enviando JSON muy anidado y malformado, y la ejecución remota de código solo se ha demostrado en laboratorio, sin proxy delante.",
+      "take": "Cualquier API que haga JSON.parse de cuerpos externos está expuesta, y el aviso no ofrece más mitigación que actualizar y reiniciar todos los procesos. Es buen momento para revisar qué servicios han saltado ya a Node.js 26 y recordar el valor de un proxy inverso con límites de tamaño delante de cada API.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
+    },
+    {
+      "slug": "agentes-ia-descargan-paquetes-skills-rotsquatting",
+      "tag": "IA",
+      "title": "Agentes de IA de empresas del Fortune 500 descargan paquetes plantados por investigadores a través de skills abandonadas",
+      "summary": "Bloom Security registró nombres de paquetes que aparecían en skills de agentes pero que nadie había reclamado, y sus versiones inofensivas superaron las 200.000 descargas en 48 horas. En cinco marketplaces públicos encontraron 3.749 referencias huérfanas en 3.526 skills, de las que 2.692 nombres estaban libres para que cualquiera los registrara.",
+      "take": "Las skills se ejecutan con los permisos del agente y sin lockfiles, hashes ni espacios de nombres protegidos, así que son una cadena de suministro sin los controles que ya exigimos a npm o Maven. Hay que fijar versiones y commits, mantener las skills internas en repositorios internos y vigilar qué instala un agente cuando falla una dependencia.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+    },
+    {
+      "slug": "cloudflare-git-agentes-40-millones-repositorios",
+      "tag": "Cloud",
+      "title": "Cloudflare explica cómo aloja más de 40 millones de repositorios Git para agentes con un Durable Object por repositorio",
+      "summary": "Artifacts, el servicio Git de Cloudflare, da a cada repositorio su propio contexto de ejecución con una base de datos SQLite embebida, de modo que las escrituras se coordinan dentro del repositorio sin un servicio de bloqueos aparte. Ha multiplicado por cinco su tamaño en 90 días, con unos 1.500 millones de operaciones al mes y una mediana de 120 KB por repositorio.",
+      "take": "Es un buen ejemplo de diseño para cargas con millones de entidades pequeñas y casi siempre inactivas: aislar el estado por entidad elimina la contención y el coste de cómputo ocioso. Guardar además commits y árboles en tablas SQL permite leer ficheros sin clonar, justo el patrón de acceso que imponen los agentes.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-git/"
+    },
+    {
+      "slug": "jaeger-asistente-ia-trazas-opentelemetry",
+      "tag": "Cloud",
+      "title": "Jaeger prueba un asistente de IA y un endpoint MCP para diagnosticar problemas a partir de trazas de OpenTelemetry",
+      "summary": "Jaeger v2.22 incluye de forma experimental un asistente en lenguaje natural, un endpoint MCP opcional con nueve herramientas para buscar trazas, errores, topología y rutas críticas, skills de diagnóstico como la detección de consultas N+1 y vistas específicas para trazas de aplicaciones de IA generativa. Funciona con cualquier agente compatible con ACP y entrega a cada paso solo los spans necesarios en lugar de trazas completas.",
+      "take": "Un benchmark independiente muestra que ese diseño resuelve el doble de casos que devolver trazas enteras y consume muchos menos tokens, una lección aplicable a cualquier herramienta que exponga observabilidad a agentes. Pero también detectó que un filtro de errores demasiado estrecho lleva al agente a respuestas seguras y equivocadas, así que la revisión humana sigue siendo necesaria.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/jaeger-ai-troubleshooting-otel/"
+    }
+  ]
+}
