@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-19",
+  "items": [
+    {
+      "slug": "linkedin-database-pin-migracion-oracle-mysql",
+      "tag": "Cloud",
+      "title": "LinkedIn migra en caliente sus sistemas de pagos de Oracle a MySQL fijando cada entidad a una base de datos",
+      "summary": "Database Pin guarda para cada entidad un registro clave-valor de vida corta que decide a qué base de datos van sus lecturas y escrituras, con un TTL que cubre el retraso de replicación y que prevalece sobre el feature flag de la migración. LinkedIn lo ha usado para mover pagos, facturación, pedidos y contratos sin parada, y el almacén de pins, sobre Couchbase, añade como mucho 10 ms en el p90.",
+      "take": "Es una alternativa elegante a la doble escritura o a los bloqueos distribuidos cuando se necesita consistencia de lectura tras escritura durante una migración progresiva. Eso sí, añade una dependencia en el camino de escritura y su modo fail-open puede devolver datos obsoletos, algo que hay que decidir conscientemente en sistemas financieros.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/linkedin-database-pin-migration/"
+    },
+    {
+      "slug": "agentes-ia-identidad-autorizacion-qcon",
+      "tag": "IA",
+      "title": "OpenAI defiende en QCon AI que el reto de los agentes en producción no es autenticarlos sino acotar lo que pueden hacer",
+      "summary": "Nancy Wang, responsable de productos de ciberseguridad en OpenAI, propuso conceder a cada agente permisos ligados a una tarea concreta y con caducidad, de modo que los subagentes solo reciban menos autoridad que su padre y cada servicio compruebe la concesión en el momento de la petición. También pidió mantener las credenciales fuera del modelo, con un supervisor externo al sandbox, y dejar en manos humanas los merges y los cambios en producción.",
+      "take": "Reutilizar cuentas de servicio o dar al agente el acceso completo del ingeniero es el antipatrón que hoy aparece en muchas organizaciones. Diseñar concesiones acotadas, revocables al instante y trazables hasta la persona que las pidió es trabajo de arquitectura, no algo que resuelva el propio agente.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/agent-identity-authorization/"
+    },
+    {
+      "slug": "litellm-proxy-fallos-criticos-claves-api",
+      "tag": "Seguridad",
+      "title": "Fallos críticos en el proxy LiteLLM permiten robar las claves de los proveedores de IA y tomar el control como administrador",
+      "summary": "Cinco avisos de seguridad, sin CVE asignado y con puntuaciones de hasta 9,9, permiten a cualquier clave virtual válida filtrar la clave API del proveedor configurado y leer variables de entorno, incluida la clave maestra, y encadenar una inyección en los logs de gasto hasta crear un usuario administrador y ejecutar comandos. Están corregidos en las versiones 1.108.33, 1.112.9, 1.113.7 y 1.114.1, y los avisos no indican si se han explotado.",
+      "take": "Las pasarelas de LLM concentran las credenciales de todos los proveedores y suelen desplegarse deprisa, así que merecen el mismo tratamiento que un API gateway crítico: parches rápidos, rotación de claves tras actualizar y nada de funciones que ejecuten código arbitrario. Si no se puede actualizar ya, los avisos detallan mitigaciones como desactivar los logs de gasto y errores.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
+    },
+    {
+      "slug": "spring-ai-agent-a2a-agentes-en-red",
+      "tag": "Java",
+      "title": "Spring AI Agent incorpora el protocolo A2A para invocar agentes remotos y exponer los propios",
+      "summary": "Con A2ARemoteAgent, un agente remoto descrito por su agent card se usa como un agente local más, ya sea como nodo de un grafo, subagente o herramienta, y al cancelar la ejecución se cancela también la tarea remota. Para publicar un agente basta con declarar un bean AdvertisedAgent y elegir transporte JSON-RPC, HTTP+JSON o gRPC; los módulos siguen en incubación en el repositorio experimental de Spring.",
+      "take": "Llevar la interoperabilidad entre agentes al modelo de beans y autoconfiguración de Spring facilita integrarlos en arquitecturas de microservicios existentes. La correspondencia entre tareas A2A y ejecuciones, y entre contextos y sesiones, da una base clara para pensar en reintentos, interrupciones y trazabilidad.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/17/spring-ai-agent-meets-a2a"
+    },
+    {
+      "slug": "vmware-fallos-criticos-escape-maquina-virtual",
+      "tag": "Seguridad",
+      "title": "Broadcom corrige 13 fallos en VMware, entre ellos uno en ESX que permite escapar de la máquina virtual",
+      "summary": "El más grave, CVE-2026-149556 con CVSS 9,3, es un acceso fuera de límites en el adaptador gráfico SVGA de ESX, Workstation y Fusion que permite a un administrador de una VM con aceleración 3D ejecutar código en el host. La actualización también corrige una inyección de comandos en el flujo de copias de seguridad SMB de vCenter, y el artículo no menciona explotación activa.",
+      "take": "En entornos on premise un escape de VM rompe el aislamiento entre cargas que se da por supuesto al compartir hipervisores. Además de parchear, conviene desactivar la aceleración 3D donde no se use y limitar quién puede escribir en el repositorio de backups de vCenter.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"
+    }
+  ]
+}
