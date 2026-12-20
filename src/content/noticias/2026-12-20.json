@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-20",
+  "items": [
+    {
+      "slug": "spring-cloud-2026-0-1-paddington-parches-gateway-config",
+      "tag": "Java",
+      "title": "Spring Cloud 2026.0.1 corrige ocho vulnerabilidades, la mayoría en Gateway y Config",
+      "summary": "La primera revisión del tren Paddington se apoya en Spring Boot 4.2.1 y parchea fallos como una caché de respuestas de Gateway que podía servir datos de un cliente a otro, un path traversal con gRPC, una inyección de la cabecera Forwarded a través de Host y un bypass de la firma de webhooks en Config Server cuando se personaliza la ruta del endpoint. También añade health checks gRPC en Consul, varios registros OAuth2 por cliente Feign y la sonda reactiva en el descubrimiento de Zookeeper.",
+      "take": "Gateway y Config Server son piezas de borde y de configuración centralizada, justo donde un fallo afecta a todos los microservicios a la vez, así que esta actualización no debería esperar al siguiente ciclo. Conviene revisar especialmente si se usa LocalResponseCache o una ruta de monitor personalizada en Config.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released"
+    },
+    {
+      "slug": "github-copilot-fusion-enrutado-modelos",
+      "tag": "IA",
+      "title": "GitHub explica cómo Copilot Fusion elige el modelo, o la combinación de modelos, para cada tarea",
+      "summary": "Fusion valora qué necesita la petición y el estado en tiempo real de cada modelo, y la resuelve con uno solo, con una cascada de borrador más juez que puede escalar, o con un borrador revisado tras varias críticas en paralelo. No tiene coste propio más allá de los modelos que invoca, los administradores pueden fijarlo por defecto o excluir modelos concretos, y GitHub afirma que en su análisis reduce un 58 % el coste frente a un modelo de gama alta en su modo máximo.",
+      "take": "El enrutado entre modelos según la tarea pasa de ser algo que cada equipo monta a mano a una capacidad de plataforma, con políticas y presupuestos centralizados. Para una organización, la pregunta deja de ser qué modelo usar y pasa a ser qué modelos se permiten y con qué tope de gasto.",
+      "source": "GitHub Blog",
+      "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+    },
+    {
+      "slug": "istio-criptografia-postcuantica-hoja-de-ruta",
+      "tag": "Cloud",
+      "title": "Istio activa por defecto el intercambio de claves poscuántico híbrido y marca plazos para retirar P-256 y X25519",
+      "summary": "Desde Istio 1.32 las conexiones TLS usan por defecto X25519MLKEM768, y desde la 1.26 puede activarse en los gateways de entrada y salida; una política experimental, COMPLIANCE_POLICY=pqc, obliga a que todo el mTLS de la malla use TLS 1.3 solo con ese algoritmo. El proyecto recomienda retirar P-256 y X25519 del intercambio de claves antes de enero de 2027 y pasar los certificados a P-384 antes de marzo, ya que ML-DSA aún no está soportado.",
+      "take": "Con la service mesh, la migración poscuántica del tráfico este-oeste se convierte en un cambio de configuración centralizado en lugar de tocar cada servicio. El riesgo está en los clientes antiguos o ajenos a la malla, que dejarán de conectar si se endurecen los gateways sin un inventario previo.",
+      "source": "CNCF Blog",
+      "url": "https://www.cncf.io/blog/2026/12/18/istio-pqc-update/"
+    },
+    {
+      "slug": "linux-kernel-tcp-ipv4-use-after-free-sin-mptcp",
+      "tag": "Seguridad",
+      "title": "Project Zero demuestra que el fallo crítico del kernel Linux en TCP se alcanza sin Multipath TCP",
+      "summary": "CVE-2026-98432, con CVSS 9,8 y presente desde el kernel 4.4, es un use-after-free al copiar las opciones IP de una solicitud de conexión IPv4, y Jann Horn ha mostrado que basta una conexión TCP normal procesada por dos núcleos a la vez para provocarlo. Hay versiones corregidas en todas las ramas estables y en Ubuntu, Debian y RHEL, y por ahora no se conocen ataques por esta vía.",
+      "take": "Desactivar MPTCP no protege, así que cualquier nodo que acepte conexiones TCP entrantes, incluidos los workers de Kubernetes u OpenShift, necesita el kernel parcheado y un reinicio. Es un buen momento para comprobar que la rotación de nodos con kernel nuevo está automatizada y no depende de ventanas manuales.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+    },
+    {
+      "slug": "1password-intrusion-token-github-etiquetas-release",
+      "tag": "Seguridad",
+      "title": "La intrusión en 1Password empezó con una falsa entrevista de trabajo y llegó a producción con una etiqueta de release",
+      "summary": "Un supuesto reclutador hizo ejecutar a un desarrollador un ejercicio con código malicioso, desde el que el atacante saltó a su equipo corporativo y robó un token de GitHub; con él etiquetó como release un commit sin revisar y el pipeline lo desplegó, exportando registros de cuentas de EE. UU. durante 24 minutos. Además reescribió workflows en ramas sin proteger para volcar secretos de CI en los logs, y la empresa sostiene que las bóvedas cifradas no se vieron comprometidas.",
+      "take": "El fallo de fondo es un pipeline que daba por hecho que una etiqueta apuntaba a código aprobado. Cada camino hacia producción debería verificar que el commit exacto que se despliega pasó revisión, y las ramas que pueden ejecutar workflows con secretos necesitan la misma protección que main.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
+    }
+  ]
+}
