@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-21",
+  "items": [
+    {
+      "slug": "spring-ai-2-1-1-cve-servidores-mcp",
+      "tag": "Java",
+      "title": "Spring AI 2.1.1 y 2.0.4 corrigen tres fallos de denegación de servicio, dos de ellos en servidores MCP",
+      "summary": "Las dos versiones parchean la falta de límites y de tiempo de inactividad en las sesiones de los starters MCP con Streamable HTTP, un cuerpo de petición sin tope en el transporte MCP de WebMVC que permite agotar la memoria y un lector de PDF que se puede bloquear con documentos maliciosos. La 2.1.1, sobre Spring Boot 4.2.1, añade además soporte de Bedrock Guardrails y autoconfiguración del cliente MCP moderno también por STDIO, y trae cambios a revisar como nuevos modelos por defecto de OpenAI y el escapado automático de filtros en RedisVectorStore.",
+      "take": "Un servidor MCP expuesto es un endpoint HTTP más y necesita los mismos límites de tamaño, sesiones y tiempos que cualquier API pública. Antes de actualizar conviene revisar las notas, porque el cambio de modelos por defecto puede alterar costes y respuestas sin tocar una línea de código.",
+      "source": "Spring Blog",
+      "url": "https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now"
+    },
+    {
+      "slug": "aurora-dsql-tres-regiones-activas",
+      "tag": "Cloud",
+      "title": "Aurora DSQL permite clústeres con tres regiones activas que leen y escriben sobre la misma base de datos",
+      "summary": "Hasta ahora un clúster multirregión de Aurora DSQL tenía dos regiones con endpoint y una tercera solo como testigo, que guardaba los logs de transacciones cifrados sin dar acceso a los datos. Con la nueva topología, que se elige al crear el clúster, las tres regiones tienen copia completa, endpoint propio y aceptan lecturas y escrituras con consistencia fuerte.",
+      "take": "Escribir en tres regiones sin montar replicación ni resolución de conflictos a mano simplifica mucho las arquitecturas activo-activo. Aun así, cada escritura con consistencia fuerte entre regiones paga latencia, así que conviene medirla con la carga real antes de llevar ahí flujos transaccionales sensibles.",
+      "source": "AWS What's New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/"
+    },
+    {
+      "slug": "apache-traffic-server-39-vulnerabilidades-request-smuggling",
+      "tag": "Seguridad",
+      "title": "Apache Traffic Server corrige 39 vulnerabilidades, entre ellas dos de request smuggling con nota máxima",
+      "summary": "El proxy de caché de Apache publica las versiones 9.2.17 y 10.2.2 con arreglos para fallos como un request smuggling mediante cabeceras Transfer-Encoding chunked duplicadas, otro por colisiones en el hash de nombres de cabecera y reglas de ACL por IP que dejaban de aplicarse en ciertas configuraciones. No se conoce explotación ni código público, y la rama 10.1 no tendrá parche propio, por lo que hay que pasar a la 10.2.2.",
+      "take": "El request smuggling aprovecha que el proxy y el backend interpretan distinto la misma petición, y puede saltarse controles de acceso de toda la plataforma. Mientras se parchea, rechazar en el borde peticiones con varias cabeceras Transfer-Encoding es una mitigación barata y útil frente a toda esta familia de ataques.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html"
+    },
+    {
+      "slug": "servicenow-fallo-critico-sandbox-explotado",
+      "tag": "Seguridad",
+      "title": "ServiceNow corrige un fallo crítico que permitía ejecutar código sin autenticación y que ya se ha explotado",
+      "summary": "CVE-2026-138442, con CVSS 9,3, permite a un usuario no autenticado escapar del sandbox de scripts y ejecutar código arbitrario en la instancia, y la compañía reconoce explotación limitada antes del parche. Las instancias alojadas ya están actualizadas, mientras que los clientes con instalación propia deben aplicar los parches de las versiones Zurich, Australia o Brazil, que corrigen también un fallo de control de acceso y otro de XSS.",
+      "take": "Las plataformas de flujos de trabajo concentran integraciones y credenciales hacia muchos sistemas internos, así que comprometer una abre la puerta a todo lo que orquesta. Conviene revisar qué cuentas de servicio y secretos guarda la instancia y limitar su alcance al mínimo necesario.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+    },
+    {
+      "slug": "europa-software-fabricas-ia-eurohpc",
+      "tag": "Industria",
+      "title": "Europa ofrece hasta 20 millones para el software que conecte en red sus 19 fábricas de IA",
+      "summary": "EuroHPC ha abierto una convocatoria, con plazo hasta el 6 de abril de 2027, para financiar un único proyecto de entre 5 y 20 millones que cubra todo el ciclo de vida del aprendizaje automático y se integre con su plataforma federada. El objetivo es una capa de software abierta e interoperable que reduzca la dependencia de los proveedores cloud no europeos, que según Synergy Research controlan cerca del 70 % del mercado europeo.",
+      "take": "La soberanía tecnológica empieza a concretarse en plataformas de ejecución y no solo en centros de datos, lo que puede abrir alternativas reales para cargas reguladas como banca o sector público. El precedente de Gaia-X invita a la prudencia: sin estándares adoptados, una federación se queda en papel.",
+      "source": "Xataka",
+      "url": "https://www.xataka.com/aplicaciones/europa-tiene-19-fabricas-ia-marcha-sabe-cuanto-esta-dispuesta-a-pagar-software-que"
+    }
+  ]
+}
