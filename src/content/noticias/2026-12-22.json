@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-22",
+  "items": [
+    {
+      "slug": "pull-requests-maliciosos-gemini-cli-ci-sin-merge",
+      "tag": "Seguridad",
+      "title": "Pull requests maliciosos ejecutan código en la CI de Gemini CLI y de una veintena de proyectos sin llegar a fusionarse",
+      "summary": "Entre el 18 y el 20 de diciembre dos cuentas abrieron 34 pull requests que parecían arreglos menores pero cambiaban un comando de build o instalación, de modo que la CI o las previews en Vercel y Netlify de proyectos como Gemini CLI, Supabase, tRPC o Material UI ejecutaron el script del atacante. En Gemini CLI un workflow encadenado corrió código del fork con la clave de la API de Gemini disponible, y los datos recogidos se subieron cifrados, por lo que el alcance real se desconoce.",
+      "take": "El ataque esquivó el bloqueo de pull_request_target usando workflow_run, previews y scripts de instalación, así que cualquier build que toque código externo con secretos es un riesgo. La regla práctica es compilar los forks sin secretos y proteger los jobs privilegiados tras un entorno que exija aprobación.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html"
+    },
+    {
+      "slug": "storm-3429-ivanti-credenciales-aplicacion-entra-id",
+      "tag": "Seguridad",
+      "title": "Microsoft atribuye a una campaña asistida por IA el robo de credenciales de aplicación que obligó a Ivanti a apagar su ITSM en la nube",
+      "summary": "La campaña, que Microsoft llama Storm-3429 y que empezó el 19 de diciembre, usó credenciales robadas de los service principals de Ivanti en Entra ID para acceder a Microsoft Graph, buscar en buzones y asegurarse persistencia, sin explotar ningún zero-day. Según ambas compañías el ataque se automatizó con un framework ofensivo agéntico, e Ivanti pide rotar desde secretos OAuth y certificados SAML hasta credenciales de integración con SAP o Salesforce.",
+      "take": "Las identidades de aplicación tienen permisos amplios y casi nadie vigila sus inicios de sesión como los de un usuario. Inventariar los secretos de cada integración, darles caducidad corta y alertar de accesos desde rangos inusuales es hoy tan importante como el MFA de las personas.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
+    },
+    {
+      "slug": "kiro-crew-fabrica-software-1000-prs-semana",
+      "tag": "IA",
+      "title": "Kiro Crew explica cómo tres ingenieros y sus agentes mantienen estable una fábrica de software de 1.000 PRs a la semana",
+      "summary": "El equipo detrás de Kiro Crew, herramienta de Amazon liberada como código abierto en agosto, detalla cinco etapas de control: revisiones automáticas con niveles de severidad, revisores separados por rol y por familia de modelos, un bucle de tests agéntico que resume más de 80 comprobaciones en un único veredicto y controles continuos tras el merge. Dedican cerca del 20 % de su tiempo a esa infraestructura y mantienen una cobertura de tests superior al 90 %.",
+      "take": "El cuello de botella del desarrollo con agentes ya no es escribir código sino verificarlo, y la respuesta es tratar la calidad como una tubería automatizada con criterios claros de bloqueo. Esa inversión en tests y gobierno técnico es la que permite subir el ritmo sin degradar la arquitectura.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/kiro-crew-software-factory/"
+    },
+    {
+      "slug": "aws-s3-tables-migracion-hive-iceberg",
+      "tag": "Cloud",
+      "title": "AWS ofrece migrar tablas Hive a Iceberg en S3 Tables como servicio gestionado y sin parar las escrituras",
+      "summary": "La migración se lanza por API en tres fases, inicio, sincronización y cierre, genera antes un informe de compatibilidad y permite seguir escribiendo en la tabla Hive mientras sincronizaciones incrementales alimentan el destino Iceberg, que pasa a lectura y escritura al ponerse al día. Solo se paga el volumen de datos copiado, pero de momento admite únicamente tablas registradas en Glue, en formato Parquet y dentro de la misma cuenta y región.",
+      "take": "Pasar un data lake a Iceberg suele implicar pipelines a medida y una ventana de corte delicada, y este enfoque de sincronización incremental reduce mucho ese riesgo. Las restricciones de formato y de cuenta obligan a revisar antes si el lago encaja, sobre todo en arquitecturas multicuenta habituales en banca.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/aws-hive-iceberg-s3/"
+    },
+    {
+      "slug": "groundcover-investigations-incidentes-agentes",
+      "tag": "IA",
+      "title": "groundcover lanza un espacio donde ingenieros de guardia y agentes de IA investigan juntos los incidentes de producción",
+      "summary": "Cuando salta una alerta, un agente investigador plantea un árbol de hipótesis y consulta logs, métricas, trazas y datos de Kubernetes adjuntando la evidencia, mientras un moderador basado en LLM rechaza las conclusiones sin pruebas y es el único que puede cerrar una hipótesis. Herramientas externas como Claude Code o Codex pueden aportar hallazgos por MCP, y todo se ejecuta dentro de la nube del cliente con el proveedor de modelos que elija.",
+      "take": "Separar al agente que propone del que valida con evidencia es un patrón útil para fiarse de la IA en operaciones críticas. Que la telemetría no salga de la nube del cliente es además requisito casi obligatorio en entornos regulados.",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/groundcover-investigations/"
+    }
+  ]
+}
