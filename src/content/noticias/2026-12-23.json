@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-23",
+  "items": [
+    {
+      "slug": "w3c-intrusion-validador-html-saxon",
+      "tag": "Seguridad",
+      "title": "Un atacante entra en el W3C a través de su validador HTML y se lleva los hashes de las contraseñas de todas las cuentas",
+      "summary": "El Nu HTML Checker compilaba cualquier esquema que indicara la petición, y un esquema Schematron podía invocar funciones Java del Saxon incluido para ejecutar comandos sin autenticación (CVSS 9.8, corregido en la versión 26.12.22). Desde ahí el intruso encontró claves SSH y credenciales de los sistemas de configuración y backup, pasó 32 horas dentro y copió buzones, código fuente y el almacén de contraseñas, por lo que el W3C ha obligado a todos sus usuarios a cambiarlas.",
+      "take": "Un servicio público aparentemente inocuo acabó dando acceso a la configuración y los backups porque compartía credenciales con ellos. Aislar los servicios expuestos a internet y guardar los secretos en un gestor dedicado, en lugar de en los servidores, es lo que convierte un fallo así en un incidente acotado.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+    },
+    {
+      "slug": "pymilvus-pipeline-release-ladron-credenciales",
+      "tag": "Seguridad",
+      "title": "Atacantes usan el pipeline de publicación de PyMilvus para colar un ladrón de credenciales en PyPI",
+      "summary": "La versión 3.0.6 del SDK de Python de la base de datos vectorial Milvus estuvo unos 30 minutos en PyPI el 22 de diciembre con código que, al importar el paquete, buscaba credenciales cloud, tokens de repositorios y claves de herramientas de IA como Claude Code o Gemini CLI. Se publicó mediante el workflow de release legítimo y Trusted Publishing tras un commit de la cuenta de automatización del proyecto, aunque un fallo en el propio malware impidió que llegara a enviar datos.",
+      "take": "Trusted Publishing garantiza que el paquete sale del pipeline oficial, no que el código sea legítimo, así que las cuentas de bot con permisos de escritura son un objetivo de primer orden. Fijar versiones, revisar los commits que disparan una release y aislar los secretos de los entornos de desarrollo siguen siendo imprescindibles.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+    },
+    {
+      "slug": "agent-substrate-kubernetes-agentes-snapshots",
+      "tag": "Cloud",
+      "title": "Agent Substrate, el proyecto sandbox de la CNCF que ejecuta cientos de agentes de IA en pocos pods de Kubernetes",
+      "summary": "En lugar de dedicar un pod a cada agente, guarda los agentes inactivos como snapshots y los despierta bajo demanda sobre un pequeño grupo de workers ya calientes, con reanudaciones por debajo de 500 ms y demos de 250 agentes con estado en 8 pods. Cada agente corre aislado en gVisor o en una microVM de Kata, con identidad SPIFFE de vida corta, red denegada por defecto y un gateway de salida que inyecta las credenciales para que los secretos nunca entren en el contenedor.",
+      "take": "Los agentes pasan la mayor parte del tiempo esperando, y tratarlos como pods normales dispara el coste del clúster. El patrón de hibernar y reactivar con aislamiento fuerte y credenciales fuera del contenedor encaja con los requisitos de seguridad de un entorno regulado.",
+      "source": "CNCF",
+      "url": "https://www.cncf.io/blog/2026/12/21/beyond-one-pod-per-agent-inside-agent-substrate-on-kubernetes/"
+    },
+    {
+      "slug": "claude-opus-5-6-gpt-6-2-cyber-modelos-ciberseguridad",
+      "tag": "IA",
+      "title": "Anthropic presenta Claude Opus 5.6 y Sonnet 5.6 mientras OpenAI lanza GPT-6.2 Cyber para encontrar y parchear vulnerabilidades",
+      "summary": "Anthropic mantiene en sus nuevos modelos los clasificadores que bloquean la escritura de exploits, reduce al menos un 60 % los falsos positivos para clientes verificados de ciberdefensa y exige confirmación humana antes de acciones potencialmente destructivas. OpenAI restringe GPT-6.2 Cyber a clientes seleccionados de su programa Daybreak y asegura que ha encontrado fallos en un sistema operativo móvil y en firewalls empresariales.",
+      "take": "La IA ya es capaz de encontrar vulnerabilidades explotables a gran escala, y eso acorta el tiempo entre que se descubre un fallo y se ataca. Para los equipos de arquitectura significa invertir en parchear rápido y en análisis automático de dependencias, porque el atacante tendrá las mismas herramientas.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
+    }
+  ]
+}
