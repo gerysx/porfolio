@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-24",
+  "items": [
+    {
+      "slug": "anthropic-oss-scanner-21337-fallos-corregidos",
+      "tag": "IA",
+      "title": "Los mantenedores open source ya han corregido 21.337 vulnerabilidades encontradas por el escáner de IA de Anthropic",
+      "summary": "Desde su lanzamiento en octubre, el OSS Scanner ha enviado unos 85.000 avisos, de los que se ha parcheado una cuarta parte, con una mediana de 4,7 días para los fallos altos y críticos, y más de 1.800 proyectos se han apuntado al programa. Según Anthropic, el 85 % de los parches que propone Claude resuelven el fallo sin introducir otro error, frente al 62 % de los escritos por los mantenedores, aunque estos retocan o reescriben buena parte de las correcciones sugeridas.",
+      "take": "El volumen de vulnerabilidades reportadas en las dependencias va a seguir creciendo, y con él el ritmo de nuevas versiones a absorber. Tener la actualización de librerías automatizada y bien cubierta por pruebas deja de ser opcional para cualquier plataforma con cientos de dependencias.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
+    },
+    {
+      "slug": "mongodb-ops-manager-reset-contrasena-global-owner",
+      "tag": "Seguridad",
+      "title": "Un fallo crítico en MongoDB Ops Manager permite a cualquiera cambiar la contraseña del administrador global",
+      "summary": "El fallo (CVE-2026-155101, CVSS 9.8) aprovecha que el restablecimiento de contraseña trata de forma inconsistente las mayúsculas y minúsculas Unicode: registrando un usuario con caracteres parecidos a los de una cuenta existente, el atacante recibe un token que cambia la contraseña de la víctima, incluido el Global Owner. Afecta a las instalaciones con autorregistro, activo por defecto, ya hay prueba de concepto pública y está corregido en las versiones 8.0.29 y 9.0.3.",
+      "take": "Las consolas de gestión de bases de datos dan control sobre todos los clústeres, así que conviene tratarlas como sistemas críticos: sin registro abierto, fuera de redes expuestas y con auditoría de los restablecimientos de contraseña. La normalización de identificadores Unicode es un detalle de diseño que se olvida con facilidad en cualquier sistema de cuentas.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
+    },
+    {
+      "slug": "grafana-sql-expressions-ejecucion-codigo-viewer",
+      "tag": "Seguridad",
+      "title": "Grafana corrige un fallo en SQL Expressions que permitiría a un usuario de solo lectura ejecutar código en el servidor",
+      "summary": "Una condición de carrera en SQL Expressions (CVE-2026-142621, CVSS 9.2), activada por defecto en Grafana 13.1, permite corromper la memoria del servidor con una consulta recursiva y basta el rol Viewer, o el acceso anónimo si está habilitado. Es el más grave de nueve fallos corregidos en seis ramas, mientras que las ramas 12.1 a 12.3 ya no reciben parches y la alternativa temporal es desactivar la opción sqlExpressions.",
+      "take": "Las herramientas de observabilidad suelen estar abiertas a muchos usuarios y con acceso a casi todos los datos de la plataforma, lo que las convierte en un buen punto de entrada. Mantenerlas en versiones con soporte y revisar el acceso anónimo debería formar parte del mismo ciclo de parcheo que las aplicaciones.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"
+    },
+    {
+      "slug": "arconia-1-0-spring-boot-dev-services-opentelemetry",
+      "tag": "Java",
+      "title": "Arconia 1.0 lleva a Spring Boot servicios de desarrollo automáticos, OpenTelemetry y multitenancy",
+      "summary": "La primera versión estable de este toolkit modular para Spring Boot 4.2 y Java 21 estabiliza los Dev Services, que arrancan bases de datos, mensajería de eventos, Keycloak o Grafana LGTM durante el desarrollo y las pruebas, y una integración con OpenTelemetry sobre Micrometer. La interfaz Dev UI, los feature flags con OpenFeature y el soporte multitenancy, que requiere Java 25, siguen en incubación, y el proyecto se publica con licencia Apache 2.0.",
+      "take": "Levantar las dependencias de un microservicio en local y tener la telemetría alineada con las convenciones de OpenTelemetry desde el primer día reduce mucha fricción en equipos grandes. Es una pieza a valorar para las plantillas o arquetipos comunes de una organización.",
+      "source": "Thomas Vitale",
+      "url": "https://www.thomasvitale.com/arconia-1-0-boosting-spring-boot/"
+    },
+    {
+      "slug": "cncf-remediar-cves-flota-kubernetes",
+      "tag": "Cloud",
+      "title": "Así se parchearon 21 CVE en una flota de clústeres Kubernetes, de Envoy a las imágenes de los nodos",
+      "summary": "Fairwinds cuenta en el blog de la CNCF cómo respondió a la vulnerabilidad http2shell del descompresor Brotli y al fallo de la autoridad certificadora eMudhra, con cambios en kgateway, cert-manager, metrics-server y los sistemas operativos de los nodos. Una sola versión de seguridad de Envoy reunía 13 CVE y llegó al 92 % de los clústeres, mientras que la actualización de Bottlerocket no estuvo disponible a la vez para todas las configuraciones de nodos.",
+      "take": "Un aviso de seguridad rara vez afecta a una sola pieza: toca gateways, certificados e imágenes base, cada una con su propio calendario. Tener inventario de componentes por clúster y un despliegue escalonado de no productivo a producción es lo que permite cerrar estos fallos en horas y no en semanas.",
+      "source": "CNCF",
+      "url": "https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack/"
+    }
+  ]
+}
