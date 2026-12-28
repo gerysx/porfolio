@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-28",
+  "items": [
+    {
+      "slug": "adoptium-clave-filtrada-temurin-17-marketplace",
+      "tag": "Java",
+      "title": "Una clave filtrada de Adoptium sirve para firmar un enlace de descarga alterado de Temurin 17",
+      "summary": "El 24 de diciembre, una cuenta bot de Eclipse Adoptium fusionó sin revisión un cambio que apuntaba la descarga de Temurin 17 para Linux x64 a un servidor externo durante unos cuatro minutos, firmado con la clave del marketplace que se había filtrado horas antes en los logs públicos de GitHub Actions. Adoptium ha rotado los secretos y ha desconectado su API mientras investiga; no se han encontrado cambios en las releases, los repositorios de paquetes ni la imagen Docker oficial.",
+      "take": "Temurin es la distribución de Java más usada en producción, y la caída de su API ya está rompiendo pipelines que descargan el JDK en cada ejecución. Conviene fijar las imágenes por digest, verificar checksum y firma de cada JDK que entra en la CI y no depender de un único endpoint externo para construir.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+    },
+    {
+      "slug": "puerta-trasera-anacron-debian-ubuntu",
+      "tag": "Seguridad",
+      "title": "Google descubre una puerta trasera en el paquete anacron de Debian y Ubuntu",
+      "summary": "Un investigador de Google encontró en anacron, de la versión 2.3-46 a la 2.3-53 de Debian y en Ubuntu 26.10, código que ejecuta como root un fichero concreto de /tmp si su hash coincide con uno oculto en un mensaje de error (CVE-2026-159651). Entró en diciembre de 2025 en un commit presentado como corrección de un error real, y ya está retirado en Debian 2.3-53.1 y en la actualización USN-9926-1 de Ubuntu.",
+      "take": "Igual que con XZ Utils, el riesgo no está solo en las dependencias de la aplicación, sino en los paquetes del sistema base de imágenes y servidores. Mantener un inventario de lo que llevan las imágenes y reconstruirlas en cuanto sale un parche es parte de la arquitectura, no solo de operaciones.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+    },
+    {
+      "slug": "opentelemetry-contexto-mensajeria-eventos",
+      "tag": "Cloud",
+      "title": "La traza de OpenTelemetry se pierde al consumir mensajes en cinco de nueve configuraciones probadas",
+      "summary": "Un banco de pruebas publicado en el blog de la CNCF comprueba si el contexto de traza y el baggage sobreviven a un broker de mensajería de eventos y a RabbitMQ: casi todas las configuraciones lo propagan al publicar, pero cinco de nueve lo pierden al consumir en al menos un broker. Solo Java y Node.js lo superan todo sin tocar código, mientras que Go y Rust necesitan propagarlo a mano.",
+      "take": "En una arquitectura dirigida por eventos, una traza que se corta en el consumidor parece correcta en la herramienta de observabilidad y oculta el recorrido real de la petición. Merece la pena validar la propagación con un test de cabeceras en cada stack y cada actualización de librerías, en vez de darla por hecha.",
+      "source": "CNCF",
+      "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/"
+    },
+    {
+      "slug": "adminer-rce-sin-autenticacion-imagen-docker",
+      "tag": "Seguridad",
+      "title": "Adminer corrige un fallo crítico de ejecución remota sin login, pero su imagen Docker oficial sigue siendo vulnerable",
+      "summary": "Un byte nulo en el nombre de la base de datos permite a un visitante sin credenciales ejecutar código en el servidor desde la página de login de Adminer (nota 9,8), en todas las versiones hasta la 6.3.3, incluida toda la rama 5.x. La versión 6.3.4 lo corrige, pero en el momento de publicarse la etiqueta latest de la imagen oficial, con más de 100 millones de descargas, seguía apuntando a la 6.3.2.",
+      "take": "Las consolas web de bases de datos suelen quedarse olvidadas en entornos de pruebas con acceso a datos reales. No deberían estar expuestas, y este caso recuerda que una etiqueta latest no garantiza tener el parche: hay que comprobar la versión que corre dentro del contenedor y recrearlo.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+    },
+    {
+      "slug": "hugging-face-repos-ataques-infraestructura-ia",
+      "tag": "IA",
+      "title": "JFrog encuentra más de 40 repositorios en Hugging Face usados para probar ataques contra infraestructura de IA",
+      "summary": "Los repositorios, repartidos en dos cuentas, contenían ficheros pickle que exfiltran variables de entorno y metadatos cloud, sondas SSRF contra los metadatos de AWS y Google Cloud y servicios locales como Redis, Consul o Prometheus, y ficheros SafeTensors malformados. Todo apunta a un backend que descarga y procesa modelos LoRA, aunque JFrog no puede confirmar que se llegara a comprometer.",
+      "take": "Un modelo descargado de un repositorio público es código no confiable, y quien lo procesa necesita el mismo aislamiento que cualquier entrada externa: formatos seguros, sin acceso al endpoint de metadatos del cloud y con la red de salida restringida.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html"
+    }
+  ]
+}
