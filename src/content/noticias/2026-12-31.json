@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-31",
+  "items": [
+    {
+      "slug": "github-corrige-fallo-plano-control-actions",
+      "tag": "Seguridad",
+      "title": "GitHub corrige a toda prisa un fallo en el plano de control de Actions que permitía comprometer flujos de CI/CD",
+      "summary": "GitHub detectó un problema en el plano de control de Actions que podía permitir a un atacante comprometer ciertos workflows, y el 30 de diciembre desplegó la corrección de inmediato, aunque eso supuso retrasos en el arranque de runners alojados y self-hosted. La compañía asegura que los usuarios no tienen que hacer nada, que el servicio ya funciona con normalidad y que publicará un informe detallado más adelante, sin aclarar todavía si llegó a explotarse.",
+      "take": "La CI es hoy infraestructura de producción: quien controla un workflow controla los secretos y los artefactos que se despliegan. Este incidente es un buen recordatorio de limitar permisos por defecto del token, usar identidades federadas de corta vida en lugar de secretos estáticos y tener un plan para seguir desplegando si la plataforma de CI cae.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+    },
+    {
+      "slug": "apache-software-foundation-intrusion-demo-syncope",
+      "tag": "Seguridad",
+      "title": "La Apache Software Foundation sufre una intrusión a través de la demo pública de Syncope",
+      "summary": "La demo pública de Apache Syncope ofrecía credenciales de administrador y, en las versiones afectadas, un conector incluido por defecto permite a un administrador ejecutar comandos en el servidor (CVE-2026-149407); por ahí un intruso llegó a sistemas internos, copias de seguridad y credenciales guardadas en ellas. La ASF ha retirado la demo, rotado credenciales y dice que no hay indicios de que se alterase código ni releases de sus proyectos; la corrección está en Syncope 4.1.5 y 4.2.0.",
+      "take": "Una demo o un entorno de pruebas expuesto con credenciales conocidas es una puerta de entrada real si comparte red o secretos con lo interno. Quien use Syncope como pieza de identidad debe actualizar y, además, comprobar y eliminar el conector de comandos, porque actualizar no basta por sí solo.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html"
+    },
+    {
+      "slug": "nist-adelanta-retirada-p256-ed25519",
+      "tag": "Seguridad",
+      "title": "EE. UU. adelanta la retirada de P-256 y Ed25519 tras descubrimientos matemáticos de laboratorios de IA",
+      "summary": "NSA, CISA, NIST y otras agencias piden mitigar ya DSA, los grupos Diffie-Hellman obsoletos y la criptografía de curvas con emparejamientos, y declaran obsoletas desde ahora las curvas de menos de 384 bits, que no se podrán usar para nuevas firmas ni nuevos intercambios de claves a partir de 2028. El motivo son hallazgos no detallados de laboratorios de IA estadounidenses, aunque las agencias insisten en que no hay constancia de ataques contra sistemas desplegados.",
+      "take": "P-256 y Ed25519 están por todas partes: TLS, mTLS de la malla de servicios, JWT firmados con ES256 y claves SSH. Toca inventariar dónde se usan, priorizar lo que firma o negocia claves nuevas y diseñar con agilidad criptográfica para pasar a ML-KEM y ML-DSA sin reescribir servicios; Chrome ya dejará de confiar en claves de CA P-256 en marzo de 2027.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+    },
+    {
+      "slug": "github-redisena-dns-powerdns-lightning-stream",
+      "tag": "Cloud",
+      "title": "GitHub rehace su DNS interno: de tres sistemas encadenados a un único stack replicado con PowerDNS",
+      "summary": "GitHub ha sustituido una cadena de Unbound, NSD y PowerDNS por un stack único de PowerDNS Recursor, Authoritative y dnsdist en cada máquina, que replica sus bases de datos mediante almacenamiento de objetos con Lightning Stream en lugar de transferencias de zona. Validó el cambio duplicando consultas reales de producción hacia el nuevo stack, sin devolver sus respuestas, antes de migrar el tráfico.",
+      "take": "Es un buen caso de simplificar quitando saltos entre componentes y de mantener el almacenamiento durable fuera del camino crítico de cada petición. La técnica de tráfico en sombra para comparar respuestas antes del corte es aplicable a cualquier migración de un servicio crítico.",
+      "source": "GitHub Blog",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/"
+    },
+    {
+      "slug": "memoria-mcp-compartida-agentes-kubernetes",
+      "tag": "IA",
+      "title": "Cómo llevar a Kubernetes la memoria compartida de los agentes de código: réplicas sin estado, leases y guardarraíles",
+      "summary": "Un ingeniero de ClickHouse describe en el blog de la CNCF cómo convertir un servidor MCP de memoria para agentes de IA en un servicio de plataforma: réplicas sin estado sobre Streamable HTTP sin sesiones pegajosas, leases en almacenamiento para que un solo pod ejecute migraciones y tareas de fondo, y detección de configuración divergente entre réplicas. Añade políticas de red que bloquean el endpoint de metadatos del cloud, secretos por componente y conjuntos de herramientas limitados por cliente.",
+      "take": "Cuando los agentes pasan del portátil del desarrollador a la CI y a varios equipos, su memoria y sus herramientas son un servicio más que exige alta disponibilidad, aislamiento y trazabilidad. Los patrones que propone (leases, rate limiting repartido entre réplicas, IDs de petición hasta la base de datos) sirven igual para cualquier microservicio.",
+      "source": "CNCF",
+      "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/"
+    }
+  ]
+}
